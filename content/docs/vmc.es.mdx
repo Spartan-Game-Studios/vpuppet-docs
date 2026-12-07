@@ -1,0 +1,52 @@
+---
+title: Salida VMC
+description: Envía tu seguimiento a otro software de VTuber mediante el protocolo VMC.
+---
+
+VPuppet puede enviar los huesos y los blendshapes del avatar mediante el **protocolo VMC** (OSC sobre UDP) a otra app, por ejemplo una que renderice el avatar o una escena 3D. Está desactivado por defecto.
+
+## Configuración
+
+![La ventana VMC: SALIDA VMC y ENTRADA VMC con qué controla cada parte del cuerpo](/screenshots/es/vmc.webp)
+
+<Steps>
+<Step>
+Abre **VMC** (`N`) en VPuppet. Indica el **HOST** y el **PORT** (puerto) del receptor.
+
+- El valor por defecto, `127.0.0.1:39539`, es el puerto de recepción VMC habitual (el que usan VSeeFace, Warudo, VNyan, VMC4U y otros) en el mismo ordenador.
+- Para un receptor en otro PC, escribe la dirección IP de ese PC en la red local.
+</Step>
+<Step>
+Marca **SEND VMC (OSC/UDP)** (`V`).
+</Step>
+<Step>
+En la app receptora, activa la recepción VMC / OSC en el mismo puerto y carga allí el mismo avatar.
+</Step>
+</Steps>
+
+El indicador **TX** muestra los fotogramas y los bytes enviados. Los errores de "nadie escuchando" se cuentan pero no detienen el envío, así que puedes iniciar el receptor más tarde.
+
+## Qué se envía
+
+- **Huesos:** la raíz y todos los huesos humanoides, en la forma que los receptores esperan de un VRM.
+- **Blendshapes:** con los nombres de expresión propios del modelo. Los modelos con presets usan los nombres de VRM 0.x (`Blink`, `Blink_L`, `A`, `I`, `U`, `E`, `O`, `Joy`, `Angry`, `Sorrow`, `Fun`, `Surprised`...); los modelos perfect sync envían los nombres de ARKit.
+- **ALSO SEND VRM PRESETS** (activado por defecto): los modelos perfect sync envían además los 13 presets de VRM (`Blink`, `Blink_L`, `Blink_R`, `A`, `I`, `U`, `E`, `O`, `Joy`, `Angry`, `Sorrow`, `Fun`, `Surprised`), derivados de los valores de ARKit, para que los receptores que solo leen presets no muestren una cara congelada. Los valores de ARKit se siguen enviando.
+
+<Callout title="VSeeFace y perfect sync">
+Para usar los blendshapes de ARKit en VSeeFace, activa allí perfect sync en el modelo receptor.
+</Callout>
+
+Los paquetes se mantienen lo bastante pequeños como para atravesar una red real, no solo el propio equipo.
+
+## Recibir VMC (trackers corporales, apps del móvil) [#vmc-in]
+
+VPuppet también puede **recibir** VMC: los trackers corporales o una app del móvil controlan parte del avatar y la cámara web sigue con el resto.
+
+1. En la ventana VMC (`N`), sección **ENTRADA VMC**, marca **RECIBIR VMC**. El puerto predeterminado es 39539. Si la propia salida VMC de VPuppet también envía al puerto 39539 de este equipo, da a una de las dos otro puerto.
+2. Apunta el emisor a este equipo y puerto:
+   - **SlimeVR:** en el servidor de SlimeVR, activa la salida VMC hacia `127.0.0.1` y el mismo puerto.
+   - **mocopi:** envía VMC desde el enlace de PC de mocopi a este equipo.
+   - **Apps de seguimiento facial del iPhone** que envían VMC: marca **PERMITIR OTROS DISPOSITIVOS DE MI RED** y envía a la IP local de este equipo.
+3. En **QUÉ CONTROLA QUÉ**, elige CÁMARA WEB o VMC para CARA, CABEZA, TORSO, BRAZOS, DEDOS y PIERNAS. Por defecto, TORSO y PIERNAS vienen de VMC (trackers corporales) y el resto de la cámara web.
+
+ESTADO muestra RECIBIENDO con la frecuencia y el emisor, y LLEGAN cuántos huesos y blendshapes llegan. Si el emisor se detiene medio segundo, esas partes vuelven a la cámara web o a la pose de reposo. Los huesos VMC tienen prioridad sobre las animaciones de reposo y los gestos. Los blendshapes se emparejan por nombre ARKit, nombre de clip VRM 0.x (A, Joy, Blink_L) o los nombres de expresión del propio modelo.
