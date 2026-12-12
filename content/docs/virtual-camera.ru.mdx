@@ -61,13 +61,23 @@ Windows 10 или 11.
 </Tab>
 <Tab value="Linux">
 
-На Linux используется устройство v4l2loopback, которое вы создаёте один раз. Панель показывает команду; щёлкните по ней, чтобы скопировать:
+На Linux нужен драйвер v4l2loopback: с ним другие приложения видят VPuppet как камеру. VPuppet настраивает его сам:
+
+1. Включите **CAMERA OUTPUT** (`W`). Если камеры ещё нет, откроется окно **НАСТРОЙКА КАМЕРЫ**. Его также открывает кнопка **SET UP CAMERA** на панели.
+2. Нажмите **НАСТРОИТЬ КАМЕРУ**. Система спросит ваш пароль. Затем VPuppet установит драйвер, если его нет (в Ubuntu это подписанный пакет для вашего ядра), и создаст камеру **VPuppet**.
+3. Оставьте флажок **СОХРАНЯТЬ КАМЕРУ ПОСЛЕ ПЕРЕЗАГРУЗКИ**, чтобы делать это один раз.
+
+**ЧТО ЗАПУСКАЕТСЯ** показывает точный скрипт до запуска. **УДАЛИТЬ КАМЕРУ** убирает камеру; драйвер остаётся установленным.
+
+Удобнее в терминале? **СДЕЛАТЬ ЭТО В ТЕРМИНАЛЕ** показывает те же шаги в виде команд:
 
 ```sh
-sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="VPuppet" exclusive_caps=1
+sudo modprobe v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_caps=1
+echo v4l2loopback | sudo tee /etc/modules-load.d/vpuppet-v4l2loopback.conf
+echo 'options v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_caps=1' | sudo tee /etc/modprobe.d/vpuppet-v4l2loopback.conf
 ```
 
-Возможно, сначала придётся установить пакет v4l2loopback для вашего дистрибутива. Затем включите **CAMERA OUTPUT** (`W`). На Linux камера называется **VPuppet**.
+В Fedora драйвер берётся из RPM Fusion: сначала подключите его. При включённом Secure Boot драйвер, собранный на вашем компьютере (DKMS), загрузится только после регистрации ключа подписи; окно сообщит, если это нужно.
 
 </Tab>
 </Tabs>
