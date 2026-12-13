@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { i18nProvider } from 'fumadocs-ui/i18n';
+import { Embed } from '@/components/embed';
 import { Provider } from '@/components/provider';
 import { i18n, isLocale } from '@/lib/i18n';
 import { translations } from '@/lib/layout.shared';
@@ -28,6 +29,7 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]'
     <html lang={lang} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <Provider i18n={i18nProvider(translations, lang)}>{children}</Provider>
+        <Embed />
       </body>
     </html>
   );
