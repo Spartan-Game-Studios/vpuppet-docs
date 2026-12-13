@@ -61,13 +61,23 @@ Only 64-bit camera apps can use the camera.
 </Tab>
 <Tab value="Linux">
 
-Linux uses a v4l2loopback device that you create once. The panel shows the command; click it to copy:
+Linux needs the v4l2loopback driver, which turns VPuppet into a camera other apps can see. VPuppet sets it up for you:
+
+1. Switch **CAMERA OUTPUT** on (`W`). If there is no camera yet, the **CAMERA SETUP** window opens. You can also open it with **SET UP CAMERA** in the panel.
+2. Press **SET UP CAMERA**. Your system asks for your password. VPuppet then installs the driver if it is missing (on Ubuntu, the signed package for your kernel) and creates a camera called **VPuppet**.
+3. Leave **KEEP THE CAMERA AFTER A RESTART** ticked so you only do this once.
+
+**WHAT RUNS** shows the exact script before you run it. **REMOVE CAMERA** takes the camera away again; the driver stays installed.
+
+Rather use a terminal? **DO IT IN A TERMINAL INSTEAD** lists the same steps as commands:
 
 ```sh
-sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="VPuppet" exclusive_caps=1
+sudo modprobe v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_caps=1
+echo v4l2loopback | sudo tee /etc/modules-load.d/vpuppet-v4l2loopback.conf
+echo 'options v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_caps=1' | sudo tee /etc/modprobe.d/vpuppet-v4l2loopback.conf
 ```
 
-You may need to install the v4l2loopback package for your distribution first. Then switch **CAMERA OUTPUT** on (`W`). On Linux the camera is called **VPuppet**.
+On Fedora, the driver comes from RPM Fusion: enable it first. With Secure Boot on, a driver built on your machine (DKMS) needs a signing key enrolled before it loads; the window says so if that happens.
 
 </Tab>
 </Tabs>
