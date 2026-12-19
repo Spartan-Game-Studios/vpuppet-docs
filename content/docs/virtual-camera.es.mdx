@@ -61,13 +61,23 @@ Solo las apps de cámara de 64 bits pueden usar la cámara.
 </Tab>
 <Tab value="Linux">
 
-Linux usa un dispositivo v4l2loopback que creas una vez. El panel muestra el comando; haz clic en él para copiarlo:
+Linux necesita el controlador v4l2loopback, que convierte VPuppet en una cámara que ven las demás apps. VPuppet lo configura por ti:
+
+1. Activa **CAMERA OUTPUT** (`W`). Si todavía no hay cámara, se abre la ventana **CONFIGURAR CÁMARA**. También la abre el botón **SET UP CAMERA** del panel.
+2. Pulsa **CONFIGURAR CÁMARA**. Tu sistema te pide la contraseña. Después VPuppet instala el controlador si falta (en Ubuntu, el paquete firmado para tu kernel) y crea una cámara llamada **VPuppet**.
+3. Deja marcada **MANTENER LA CÁMARA TRAS REINICIAR** para hacerlo una sola vez.
+
+**QUÉ SE EJECUTA** muestra el script exacto antes de ejecutarlo. **QUITAR CÁMARA** retira la cámara; el controlador sigue instalado.
+
+¿Prefieres una terminal? **HACERLO EN UNA TERMINAL** muestra los mismos pasos como comandos:
 
 ```sh
-sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="VPuppet" exclusive_caps=1
+sudo modprobe v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_caps=1
+echo v4l2loopback | sudo tee /etc/modules-load.d/vpuppet-v4l2loopback.conf
+echo 'options v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_caps=1' | sudo tee /etc/modprobe.d/vpuppet-v4l2loopback.conf
 ```
 
-Puede que antes tengas que instalar el paquete v4l2loopback de tu distribución. Después activa **CAMERA OUTPUT** (`W`). En Linux la cámara se llama **VPuppet**.
+En Fedora, el controlador viene de RPM Fusion: actívalo antes. Con el arranque seguro activado, un controlador compilado en tu equipo (DKMS) necesita registrar una clave de firma para cargarse; la ventana te lo indica si pasa.
 
 </Tab>
 </Tabs>
