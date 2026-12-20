@@ -24,8 +24,17 @@ No. Until the 100 hours are used up it's the full app.
 - **Allow camera access.** The first time you start the camera, your operating system asks for permission. If you said no:
   - **macOS:** System Settings → Privacy & Security → Camera, and switch VPuppet on. Then restart VPuppet.
   - **Windows:** Settings → Privacy & security → Camera, and allow desktop apps to use the camera.
+  - **Linux:** there is no permission to give; VPuppet allows itself the camera. If no camera shows up, see [Linux: NO CAMERA FOUND](#linux-no-camera).
 - **Another app may be using the camera.** Close the video-call app or browser tab that holds it, then press **START CAMERA** in the **SOURCE** section.
 - **Pick the right camera** in SOURCE if you have more than one.
+
+### Linux: NO CAMERA FOUND [#linux-no-camera]
+
+- **Update VPuppet.** Older Steam builds for Linux left out the parts WebKit needs to see cameras, so every camera was missing: NO CAMERA FOUND, or NO CAMERA in the SOURCE list. In Steam, check VPuppet has updated (the 19 December 2026 update or later), then start it again. The same update fixes tracking that stopped at NO FACE TO CALIBRATE or TRACKER ERROR on Linux.
+- **Check the camera works outside VPuppet.** Open your desktop's camera app (Cheese on GNOME, Kamoso on KDE), or run `v4l2-ctl --list-devices` in a terminal (it's in the `v4l-utils` package): your webcam should be listed with a `/dev/video` device. If it isn't there either, the problem is the camera or its driver, not VPuppet.
+- **Close other apps using the camera.** On Linux a webcam usually serves one app at a time. Close the video-call app or browser tab, then press **START CAMERA** in **SOURCE**.
+- **Pick your webcam, not VPuppet.** Once the [virtual camera](./virtual-camera.mdx#setup) is set up, a camera called **VPuppet** can appear in SOURCE while CAMERA OUTPUT is on. That's VPuppet's own output: choose your real webcam.
+- **Still stuck?** Press `F1`, then **REPORT A BUG**, and paste the report in #bug-reports on the Discord (see [How do I report a bug?](#report-a-bug)). It includes your distribution, desktop session and camera state, which is what we need to help.
 
 ### Tracking is slow or laggy
 
@@ -50,7 +59,7 @@ Sit as you usually do, eyes open, mouth closed, and press **CALIBRATE** (`C`).
   - The EXTENSION line must read **ACTIVE**. If it says it's waiting for approval, click **OPEN SETTINGS** and approve it.
   - If it says a restart is needed, restart your Mac.
 - **Windows:** click **REGISTER CAMERA** and accept the administrator prompt. 32-bit apps can't see the camera.
-- **Linux:** create the loopback device with the `modprobe` command from the panel; it doesn't survive a reboot unless you configure your system to load it. The device is called **VPuppet**.
+- **Linux:** press **SET UP CAMERA** in the panel, or switch CAMERA OUTPUT on (`W`): the CAMERA SETUP window opens when there is no camera yet. Keep **KEEP THE CAMERA AFTER A RESTART** ticked so it survives a reboot. See [One-time setup](./virtual-camera.mdx#setup). The camera is called **VPuppet**.
 
 ### The camera shows WAITING FOR FRAMES
 
@@ -92,7 +101,7 @@ VPuppet was renamed from Puppet. The first launch moves the old settings and lib
 
 On the [VPuppet Discord](https://discord.gg/VYNfZ9quAK). Press `F1` (or **HELP** in the top bar) and choose **JOIN THE DISCORD**.
 
-### How do I report a bug?
+### How do I report a bug? [#report-a-bug]
 
 1. Press `F1` and fill in **WHAT HAPPENED?**: what you did, what you expected and what happened instead.
 2. Click **COPY REPORT** (or **SAVE REPORT…** for a file).

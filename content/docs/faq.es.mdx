@@ -24,8 +24,17 @@ No. Hasta que se agotan las 100 horas, es la app completa.
 - **Permite el acceso a la cámara.** La primera vez que inicias la cámara, el sistema operativo pide permiso. Si dijiste que no:
   - **macOS:** Ajustes del Sistema → Privacidad y seguridad → Cámara, y activa VPuppet. Después reinicia VPuppet.
   - **Windows:** Configuración → Privacidad y seguridad → Cámara, y permite que las aplicaciones de escritorio usen la cámara.
+  - **Linux:** no hay permiso que conceder; VPuppet se da acceso a la cámara a sí mismo. Si no aparece ninguna cámara, consulta [Linux: NO CAMERA FOUND](#linux-no-camera).
 - **Puede que otra app esté usando la cámara.** Cierra la app de videollamadas o la pestaña del navegador que la tiene ocupada y pulsa **START CAMERA** en la sección **SOURCE**.
 - **Elige la cámara correcta** en SOURCE si tienes más de una.
+
+### Linux: NO CAMERA FOUND [#linux-no-camera]
+
+- **Actualiza VPuppet.** Las compilaciones antiguas de Steam para Linux no incluían las piezas que WebKit necesita para ver las cámaras, así que no aparecía ninguna: NO CAMERA FOUND, o NO CAMERA en la lista de SOURCE. En Steam, comprueba que VPuppet se ha actualizado (la actualización del 19 de diciembre de 2026 o posterior) y vuelve a abrirlo. La misma actualización corrige el seguimiento que en Linux se detenía en NO FACE TO CALIBRATE o TRACKER ERROR.
+- **Comprueba la cámara fuera de VPuppet.** Abre la app de cámara de tu escritorio (Cheese en GNOME, Kamoso en KDE) o ejecuta `v4l2-ctl --list-devices` en una terminal (está en el paquete `v4l-utils`): tu webcam debería aparecer con un dispositivo `/dev/video`. Si tampoco aparece ahí, el problema es la cámara o su controlador, no VPuppet.
+- **Cierra otras apps que usen la cámara.** En Linux una webcam suele atender a una sola app a la vez. Cierra la app de videollamadas o la pestaña del navegador y pulsa **START CAMERA** en **SOURCE**.
+- **Elige tu webcam, no VPuppet.** Cuando la [cámara virtual](./virtual-camera.mdx#setup) está configurada, puede aparecer una cámara llamada **VPuppet** en SOURCE mientras CAMERA OUTPUT está activado. Es la salida del propio VPuppet: elige tu webcam real.
+- **¿Sigue sin funcionar?** Pulsa `F1`, luego **REPORT A BUG**, y pega el informe en #bug-reports en Discord (consulta [¿Cómo informo de un error?](#report-a-bug)). Incluye tu distribución, la sesión de escritorio y el estado de la cámara, que es lo que necesitamos para ayudarte.
 
 ### El seguimiento va lento o con retraso
 
@@ -50,7 +59,7 @@ Siéntate como sueles hacerlo, con los ojos abiertos y la boca cerrada, y pulsa 
   - La línea EXTENSION debe mostrar **ACTIVE**. Si indica que está esperando aprobación, haz clic en **OPEN SETTINGS** y apruébala.
   - Si indica que hace falta reiniciar, reinicia el Mac.
 - **Windows:** haz clic en **REGISTER CAMERA** y acepta el aviso de administrador. Las apps de 32 bits no ven la cámara.
-- **Linux:** crea el dispositivo loopback con el comando `modprobe` del panel; no sobrevive a un reinicio salvo que configures tu sistema para cargarlo. El dispositivo se llama **VPuppet**.
+- **Linux:** pulsa **SET UP CAMERA** en el panel o activa CAMERA OUTPUT (`W`): si aún no hay cámara, se abre la ventana CAMERA SETUP. Deja marcado **KEEP THE CAMERA AFTER A RESTART** para que sobreviva a un reinicio. Consulta [Configuración inicial](./virtual-camera.mdx#setup). La cámara se llama **VPuppet**.
 
 ### La cámara muestra WAITING FOR FRAMES
 
@@ -92,7 +101,7 @@ VPuppet antes se llamaba Puppet. El primer inicio traslada automáticamente los 
 
 En el [Discord de VPuppet](https://discord.gg/VYNfZ9quAK). Pulsa `F1` (o **AYUDA** en la barra superior) y elige **UNIRSE AL DISCORD**.
 
-### ¿Cómo informo de un error?
+### ¿Cómo informo de un error? [#report-a-bug]
 
 1. Pulsa `F1` y rellena **¿QUÉ PASÓ?**: qué hiciste, qué esperabas y qué pasó en su lugar.
 2. Haz clic en **COPIAR INFORME** (o **GUARDAR INFORME…** para un archivo).
