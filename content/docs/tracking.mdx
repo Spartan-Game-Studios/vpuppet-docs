@@ -7,7 +7,7 @@ VPuppet tracks you with Google MediaPipe, on your own computer. Pick how much of
 
 ## Face [#face]
 
-MediaPipe reads 52 ARKit blendshapes (blinks, brows, jaw, mouth shapes...) and the head's rotation from every frame. How they reach your avatar depends on the model.
+MediaPipe reads 52 ARKit blendshapes (blinks, eyebrows, jaw, mouth shapes...) and the head's rotation from every frame. How they reach your avatar depends on the model.
 
 ### Perfect sync models
 
@@ -66,7 +66,7 @@ One **SMOOTHING** slider sets how much tracking is filtered. Lower is more respo
 
 Open **FACE** (`F`) to see each blendshape with its raw value, the value sent to the model, and two numbers you can edit live:
 
-- **GAIN** multiplies the value. Raise it for a mouth shape that reads too weakly.
+- **GAIN** multiplies the value. Raise it to make an expression stronger, such as a smile or a mouth shape that reads too weakly.
 - **CURVE** is an exponent. Below 1 makes small movements show sooner; above 1 makes the shape hold back until the movement is larger.
 
 Rows the model lacks are struck through. The window also shows head and gaze readouts.
