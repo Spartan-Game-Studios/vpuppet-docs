@@ -168,6 +168,8 @@ export const siteText: Record<
   Locale,
   {
     docs: string;
+    blog: string;
+    blogIntro: string;
     steam: string;
     tagline: string;
     pitch: string;
@@ -180,6 +182,8 @@ export const siteText: Record<
 > = {
   en: {
     docs: 'Docs',
+    blog: 'Blog',
+    blogIntro: "What's new in VPuppet, and how to get the most out of it.",
     steam: 'Steam',
     tagline: '3D avatar software',
     pitch:
@@ -199,6 +203,8 @@ export const siteText: Record<
   },
   ru: {
     docs: 'Документация',
+    blog: 'Блог',
+    blogIntro: 'Что нового в VPuppet и как получить от него максимум.',
     steam: 'Steam',
     tagline: 'Программа для 3D-аватаров',
     pitch:
@@ -218,6 +224,8 @@ export const siteText: Record<
   },
   'zh-CN': {
     docs: '文档',
+    blog: '博客',
+    blogIntro: 'VPuppet 的新功能，以及如何用好它们。',
     steam: 'Steam',
     tagline: '3D 虚拟形象软件',
     pitch: '一款网络摄像头 VTuber 应用：加载 VRM 模型，用普通网络摄像头实时驱动它的面部、身体和双手。',
@@ -236,6 +244,8 @@ export const siteText: Record<
   },
   es: {
     docs: 'Documentación',
+    blog: 'Blog',
+    blogIntro: 'Novedades de VPuppet y cómo sacarle el máximo partido.',
     steam: 'Steam',
     tagline: 'Software de avatares 3D',
     pitch:
@@ -264,6 +274,7 @@ export function baseOptions(locale: Locale): BaseLayoutProps {
     },
     links: [
       { text: t.docs, url: `/${locale}/docs/`, active: 'nested-url' },
+      { text: t.blog, url: `/${locale}/blog/`, active: 'nested-url' },
       { text: t.steam, url: steamUrl, external: true },
     ],
   };
