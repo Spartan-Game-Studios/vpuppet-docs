@@ -1,19 +1,18 @@
-import Link from 'next/link';
-import type { Metadata } from 'next';
+import { Link } from 'react-router';
+import type { Route } from './+types/home';
 import { Logo } from '@/components/logo';
 import { siteText } from '@/lib/layout.shared';
 import { steamUrl } from '@/lib/shared';
 import type { Locale } from '@/lib/i18n';
 
-export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
-  const { lang } = await params;
-  const t = siteText[lang as Locale];
-  return { title: { absolute: `VPuppet · ${t.tagline}` }, description: t.pitch };
+export function meta({ params }: Route.MetaArgs) {
+  const t = siteText[params.lang as Locale];
+  return t ? [{ title: `VPuppet · ${t.tagline}` }, { name: 'description', content: t.pitch }] : [];
 }
 
-export default async function HomePage({ params }: PageProps<'/[lang]'>) {
-  const { lang } = await params;
-  const t = siteText[lang as Locale];
+export default function HomePage({ params }: Route.ComponentProps) {
+  const lang = params.lang as Locale;
+  const t = siteText[lang];
 
   return (
     <main className="vp-landing flex-1">
@@ -24,7 +23,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           </h1>
           <p className="vp-pitch">{t.pitch}</p>
           <div className="vp-actions">
-            <Link href={`/${lang}/docs/`} className="vp-btn vp-btn-ink">
+            <Link to={`/${lang}/docs/`} className="vp-btn vp-btn-ink">
               {t.readDocs} <kbd>→</kbd>
             </Link>
             <a href={steamUrl} className="vp-btn vp-btn-accent" target="_blank" rel="noreferrer noopener">

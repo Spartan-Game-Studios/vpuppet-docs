@@ -6,9 +6,8 @@
 
 # test & build
 /coverage
-/.next/
-/out/
 /build
+/.react-router/
 *.tsbuildinfo
 
 # misc
@@ -23,6 +22,5 @@ yarn-error.log*
 # others
 .env*.local
 .vercel
-next-env.d.ts
 # zipped from downloads/ at build time (scripts/pack-downloads.mjs)
 /public/downloads/

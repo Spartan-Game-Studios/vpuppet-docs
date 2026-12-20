@@ -1,19 +1,19 @@
-import Link from 'next/link';
-import type { Metadata } from 'next';
+import { Link } from 'react-router';
+import type { Route } from './+types/blog';
 import { siteText } from '@/lib/layout.shared';
 import { formatDate } from '@/lib/date';
 import type { Locale } from '@/lib/i18n';
 import { sortedPosts } from '@/lib/source';
+import { pageMeta } from '@/lib/title';
 
-export async function generateMetadata({ params }: PageProps<'/[lang]/blog'>): Promise<Metadata> {
-  const { lang } = await params;
-  const t = siteText[lang as Locale];
-  return { title: t.blog, description: t.blogIntro };
+export function meta({ params }: Route.MetaArgs) {
+  const t = siteText[params.lang as Locale];
+  return t ? pageMeta(t.blog, t.blogIntro) : [];
 }
 
-export default async function BlogIndex({ params }: PageProps<'/[lang]/blog'>) {
-  const { lang } = await params;
-  const t = siteText[lang as Locale];
+export default function BlogIndex({ params }: Route.ComponentProps) {
+  const lang = params.lang as Locale;
+  const t = siteText[lang];
   const posts = sortedPosts(lang);
 
   return (
@@ -25,7 +25,7 @@ export default async function BlogIndex({ params }: PageProps<'/[lang]/blog'>) {
       <ul className="vp-blog-list">
         {posts.map((post) => (
           <li key={post.url}>
-            <Link href={`${post.url}/`}>
+            <Link to={post.url}>
               <time dateTime={post.data.date}>{formatDate(post.data.date, lang)}</time>
               <h2>{post.data.title}</h2>
               {post.data.description ? <p>{post.data.description}</p> : null}

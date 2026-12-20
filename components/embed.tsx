@@ -1,5 +1,4 @@
-'use client';
-import { usePathname } from 'next/navigation';
+import { useLocation } from 'react-router';
 import { useEffect } from 'react';
 
 /**
@@ -11,7 +10,7 @@ import { useEffect } from 'react';
 const post = (m: Record<string, string>) => window.parent.postMessage({ source: 'vpuppet-docs', ...m }, '*');
 
 export function Embed() {
-  const path = usePathname();
+  const path = useLocation().pathname;
 
   useEffect(() => {
     if (window.parent !== window) post({ type: 'page', path });
