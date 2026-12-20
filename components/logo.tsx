@@ -3,9 +3,7 @@
 export function Logo({ className = 'h-6' }: { className?: string }) {
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo.png" alt="VPuppet" className={`${className} w-auto dark:hidden`} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo-dark.png" alt="VPuppet" className={`${className} w-auto hidden dark:block`} />
     </>
   );

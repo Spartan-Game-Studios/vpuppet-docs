@@ -1,5 +1,4 @@
-'use client';
-import { usePathname } from 'next/navigation';
+import { useLocation } from 'react-router';
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { MessageCircleQuestion, Send, Square, Trash2, X } from 'lucide-react';
 import { chatStrings } from '@/lib/chat-strings';
@@ -13,7 +12,7 @@ import type { Locale } from '@/lib/i18n';
  * Nothing is stored: the conversation lives in this component (and the tab's
  * sessionStorage, so it survives moving between pages) and is cleared on CLEAR.
  */
-const ENDPOINT = process.env.NEXT_PUBLIC_CHAT_URL ?? 'https://docs-chat.daemongate.io/api/chat';
+const ENDPOINT = import.meta.env.VITE_CHAT_URL ?? 'https://docs-chat.daemongate.io/api/chat';
 const SITE = 'https://vpuppet.spartangamestudios.com';
 const MAX_Q = 600;
 const KEY = 'vpuppet-docs-chat';
@@ -23,7 +22,7 @@ type Turn = { q: string; a: string; sources: Source[]; error?: string; done: boo
 
 export function Chat({ lang }: { lang: Locale }) {
   const s = chatStrings[lang] ?? chatStrings.en;
-  const path = usePathname();
+  const path = useLocation().pathname;
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState('');
