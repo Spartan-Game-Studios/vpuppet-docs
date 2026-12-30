@@ -15,39 +15,44 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-# TEMPORARY: GitHub's runners are not starting for the organization, so this publishes
-# once from a Mac. The next commit puts the usual jobs back.
 jobs:
-  publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: [docs-once-mac]
-    timeout-minutes: 10
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      BLOODY: 0.3.2
+      BLOODY_SHA256: e8ee56607049bf48bf3a49a1379af4e756d2dda7494cc89405b24c4eacb3d2a8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # for the days pages changed
+      - name: Get BloodyDocs
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/bloody.tar.gz" "https://github.com/madster456/bloody/releases/download/v$BLOODY/bloody-$BLOODY-linux-x64.tar.gz"
+          echo "$BLOODY_SHA256  $RUNNER_TEMP/bloody.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/bloody.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/bloody-$BLOODY-linux-x64" >> "$GITHUB_PATH"
+      - run: node scripts/pack-downloads.mjs
+      - run: node scripts/ask-copies.mjs --check
+      - run: find content -name '*.mdx' -delete # the strict check minds files it does not read
+      - run: bloody check --strict
+      - run: bloody build
+      - run: node scripts/footer-links.mjs
+      - run: node scripts/old-addresses.mjs
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - run: bloody --version
-      - run: node scripts/pack-downloads.mjs
-      - run: node scripts/ask-copies.mjs --check
-      - run: find content -name '*.mdx' -delete
-      - run: bloody check --strict
-      - run: bloody build
-      - run: node scripts/footer-links.mjs
-      - run: node scripts/old-addresses.mjs
-      - run: COPYFILE_DISABLE=1 tar --format ustar -cf "$RUNNER_TEMP/artifact.tar" -C out .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: github-pages
-          path: ${{ runner.temp }}/artifact.tar
-          retention-days: 1
-          if-no-files-found: error
       - id: deployment
         uses: actions/deploy-pages@v4
