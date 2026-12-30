@@ -15,51 +15,37 @@ VPuppet puede aparecer como una webcam llamada **VPuppet Virtual Camera**, para 
 
 El panel te indica qué le falta todavía a tu sistema y te ofrece el botón adecuado.
 
-<Tabs items={['macOS', 'Windows', 'Linux']}>
-<Tab value="macOS">
+
+**macOS.**
 
 Requiere macOS 12.3 o posterior y una versión firmada (la de Steam lo está).
 
-<Steps>
-<Step>
-Mueve **VPuppet.app** a **/Applications** (Aplicaciones) y ábrela desde ahí. macOS solo instala extensiones de cámara de apps que estén en /Applications.
-</Step>
-<Step>
-En **VIRTUAL CAM**, haz clic en **INSTALL** en la línea **EXTENSION**.
-</Step>
-<Step>
-Apruébala. Haz clic en **OPEN SETTINGS** en el panel para ir a la página correcta:
+1. Mueve **VPuppet.app** a **/Applications** (Aplicaciones) y ábrela desde ahí. macOS solo instala extensiones de cámara de apps que estén en /Applications.
 
-- macOS 15 y posteriores: **Ajustes del Sistema → General → Ítems de inicio y extensiones → Extensiones de cámara**, y activa **VPuppet**.
-- macOS 13–14: **Ajustes del Sistema → Privacidad y seguridad**, y haz clic en **Permitir** bajo el mensaje sobre el software del sistema de VPuppet.
-</Step>
-<Step>
-La línea EXTENSION muestra **ACTIVE**. Activa **CAMERA OUTPUT** (`W`).
-</Step>
-</Steps>
+2. En **VIRTUAL CAM**, haz clic en **INSTALL** en la línea **EXTENSION**.
+
+3. Apruébala. Haz clic en **OPEN SETTINGS** en el panel para ir a la página correcta:
+
+   - macOS 15 y posteriores: **Ajustes del Sistema → General → Ítems de inicio y extensiones → Extensiones de cámara**, y activa **VPuppet**.
+   - macOS 13–14: **Ajustes del Sistema → Privacidad y seguridad**, y haz clic en **Permitir** bajo el mensaje sobre el software del sistema de VPuppet.
+
+4. La línea EXTENSION muestra **ACTIVE**. Activa **CAMERA OUTPUT** (`W`).
 
 La cámara solo existe mientras VPuppet está enviando. Si desactivas la salida o cierras VPuppet, **VPuppet Virtual Camera** desaparece de la lista de cámaras de todas las apps, así que no queda ninguna cámara congelada o en negro. Si una app muestra **VPUPPET / WAITING FOR FRAMES**, la cámara está ahí pero todavía no llegan fotogramas.
 
 La línea EXTENSION también muestra **NEEDS UPDATE** (haz clic en **UPDATE**) cuando una actualización de la app cambia la extensión, y **UNINSTALL** (pulsa dos veces para confirmar; macOS puede pedir una contraseña de administrador). Quitar VPuppet.app de /Applications también elimina la extensión.
 
-</Tab>
-<Tab value="Windows">
+**Windows.**
 
 Windows 10 u 11.
 
-<Steps>
-<Step>
-En **VIRTUAL CAM**, haz clic en **REGISTER CAMERA** y acepta el aviso de administrador. Solo hace falta una vez.
-</Step>
-<Step>
-Activa **CAMERA OUTPUT** (`W`).
-</Step>
-</Steps>
+1. En **VIRTUAL CAM**, haz clic en **REGISTER CAMERA** y acepta el aviso de administrador. Solo hace falta una vez.
+
+2. Activa **CAMERA OUTPUT** (`W`).
 
 Solo las apps de cámara de 64 bits pueden usar la cámara.
 
-</Tab>
-<Tab value="Linux">
+**Linux.**
 
 Linux necesita el controlador v4l2loopback, que convierte VPuppet en una cámara que ven las demás apps. VPuppet lo configura por ti:
 
@@ -79,8 +65,7 @@ echo 'options v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_ca
 
 En Fedora, el controlador viene de RPM Fusion: actívalo antes. Con el arranque seguro activado, un controlador compilado en tu equipo (DKMS) necesita registrar una clave de firma para cargarse; la ventana te lo indica si pasa.
 
-</Tab>
-</Tabs>
+
 
 ## Usarla en una app
 
@@ -96,28 +81,20 @@ VPuppet sigue haciendo el seguimiento, renderizando y enviando mientras su venta
 
 Funciona en cualquier sistema sin instalar ningún controlador de cámara.
 
-<Steps>
-<Step>
-En VPuppet, elige un fondo. **COLOUR** verde (`#00ff00`) es el más fácil de recortar con croma.
-</Step>
-<Step>
-Pulsa `H` para la vista de captura: solo queda el avatar.
-</Step>
-<Step>
-En OBS, añade una fuente de captura de ventana y elige la ventana VPUPPET: **macOS Screen Capture** (método *Window Capture*) en macOS, **Window Capture** en Windows, **Window Capture (Xcomposite)** en Linux.
-</Step>
-<Step>
-Con fondo verde: clic derecho en la fuente → **Filters** → **+** → **Chroma Key** (color clave verde).
-</Step>
-<Step>
-Haz clic en **Start Virtual Camera** en OBS y elige **OBS Virtual Camera** en tu app de vídeo.
-</Step>
-</Steps>
+1. En VPuppet, elige un fondo. **COLOUR** verde (`#00ff00`) es el más fácil de recortar con croma.
 
-<Callout title="Captura transparente">
+2. Pulsa `H` para la vista de captura: solo queda el avatar.
+
+3. En OBS, añade una fuente de captura de ventana y elige la ventana VPUPPET: **macOS Screen Capture** (método *Window Capture*) en macOS, **Window Capture** en Windows, **Window Capture (Xcomposite)** en Linux.
+
+4. Con fondo verde: clic derecho en la fuente → **Filters** → **+** → **Chroma Key** (color clave verde).
+
+5. Haz clic en **Start Virtual Camera** en OBS y elige **OBS Virtual Camera** en tu app de vídeo.
+
+**Captura transparente.**
 CLEAR hace transparente la ventana, pero que OBS conserve esa transparencia depende de tu sistema y del método de captura (Linux necesita además un compositor). El croma es la opción fiable.
-</Callout>
+
 
 ## Solución de problemas
 
-Consulta [VPuppet Virtual Camera no aparece](./faq.mdx#vcam-not-listed) en las preguntas frecuentes.
+Consulta [VPuppet Virtual Camera no aparece](/docs/faq#vcam-not-listed) en las preguntas frecuentes.

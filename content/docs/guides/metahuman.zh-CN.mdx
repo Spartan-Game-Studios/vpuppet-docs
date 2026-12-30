@@ -3,9 +3,9 @@ title: 用 MetaHuman 制作模型
 description: 从 MetaHuman 经 Unreal Engine 和 Blender 到 VRM 的大致流程，以及需要事先解决的许可问题。
 ---
 
-<Callout type="warn" title="先确认许可">
+**先确认许可.**
 MetaHuman 受 Epic Games 的 MetaHuman 和 Unreal Engine 许可条款约束，最初仅许可在 Unreal Engine 中使用。在 Unreal Engine 之外使用 MetaHuman（作为另一个应用中的 VRM），在适用于你的条款下**可能不被允许**。Epic 曾多次修订这些条款，因此在进行以下任何操作之前，请阅读当前的 MetaHuman 和 Unreal Engine EULA。本页不构成法律建议。
-</Callout>
+
 
 这是本指南中最复杂的一条路线。以下步骤只是概要；各个工具会随版本变化，具体细节请以各工具当前的文档为准。
 
@@ -39,4 +39,4 @@ MetaHuman 的网格和纹理是为高端实时渲染打造的，对于要和追�
 
 导入 `.vrm`，打开 **MODEL INFO**（`I`）并查看 **MODEL CHECKS**。底栏会显示 `PERFECT SYNC n/52` 或 `PRESETS n/13`，FACE 窗口（`F`）会为模型缺少的 ARKit 行显示删除线。
 
-连接到 VPuppet 的 AI 智能体可以和你一起完成这项检查：检查模型、重新导入每次的新导出，并测试每个 perfect sync 形状。参见[连接 AI 智能体](../mcp.mdx#workflow)。
+连接到 VPuppet 的 AI 智能体可以和你一起完成这项检查：检查模型、重新导入每次的新导出，并测试每个 perfect sync 形状。参见[连接 AI 智能体](/docs/mcp#workflow)。

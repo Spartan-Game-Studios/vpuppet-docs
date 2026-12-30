@@ -1,5 +1,6 @@
 {
   "title": "文档",
+  "root": true,
   "pages": [
     "---入门---",
     "index",

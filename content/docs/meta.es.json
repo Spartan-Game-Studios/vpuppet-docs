@@ -1,5 +1,6 @@
 {
   "title": "Documentación",
+  "root": true,
   "pages": [
     "---Primeros pasos---",
     "index",

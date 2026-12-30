@@ -1,1 +1,8 @@
-{ "title": "Blog" }
+{
+  "title": "Blog",
+  "root": true,
+  "pages": [
+    "index",
+    "face-update"
+  ]
+}

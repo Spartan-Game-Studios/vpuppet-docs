@@ -16,16 +16,11 @@ It's useful for building an avatar with an agent's help, and for finding out why
 
 ## Turn it on
 
-<Steps>
-<Step>
-Open the **VMC** window (`N`) and find the **AI AGENTS (MCP)** section.
-</Step>
-<Step>
-Tick **ALLOW AI AGENTS (LOCAL MCP SERVER)**. It's off by default.
+1. Open the **VMC** window (`N`) and find the **AI AGENTS (MCP)** section.
 
-The first time, VPuppet creates a random access token. The **PORT** is `39540` unless you change it there.
-</Step>
-</Steps>
+2. Tick **ALLOW AI AGENTS (LOCAL MCP SERVER)**. It's off by default.
+
+   The first time, VPuppet creates a random access token. The **PORT** is `39540` unless you change it there.
 
 The server runs only while VPuppet is open and this option is on.
 
@@ -33,8 +28,8 @@ The server runs only while VPuppet is open and this option is on.
 
 Run the installer once VPuppet is running with the option on. It finds Claude Code, Cursor and Claude Desktop on your computer and adds a `vpuppet` server to each.
 
-<Tabs items={['macOS / Linux', 'Windows']}>
-<Tab value="macOS / Linux">
+
+**macOS / Linux.**
 
 ```sh
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh
@@ -46,8 +41,7 @@ To remove the entries again:
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh -s -- --uninstall
 ```
 
-</Tab>
-<Tab value="Windows">
+**Windows.**
 
 In PowerShell:
 
@@ -61,8 +55,7 @@ To remove the entries again:
 $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/install.ps1 | iex
 ```
 
-</Tab>
-</Tabs>
+
 
 What the installer does:
 
@@ -82,9 +75,9 @@ Options, as environment variables:
 | `VPUPPET_MCP_PORT` | The port, if the installer can't read it |
 | `VPUPPET_MCP_CLIENTS` | Which clients to set up, e.g. `"claude-code cursor"` (default: `claude-code cursor claude-desktop`) |
 
-<Callout title="Claude Code only?">
+**Claude Code only?.**
 **COPY CLAUDE CODE COMMAND** in the AI AGENTS section copies a ready `claude mcp add` command with the current port and token. Paste it into a terminal.
-</Callout>
+
 
 ## Other clients
 
@@ -127,23 +120,15 @@ Any MCP client that supports Streamable HTTP can connect:
 
 Building or fixing an avatar with an agent usually goes round this loop:
 
-<Steps>
-<Step>
-**Inspect.** The agent runs `model_inspect` on the model on the stage: missing bones, expressions that do nothing, which ARKit names are missing for perfect sync.
-</Step>
-<Step>
-**Quick fixes first.** If shapes only have the wrong names, the agent runs `model_doctor` (plan, then `apply`) and skips Blender for those.
-</Step>
-<Step>
-**Fix in Blender** (or the tool you made the model with), then export the `.vrm` again.
-</Step>
-<Step>
-**Re-import.** The agent runs `library_import` with the new file. A re-exported file becomes a new library entry.
-</Step>
-<Step>
-**Verify.** The agent runs `expression_sweep` over the ARKit set to check that every perfect-sync shape moves the face, and on the correct side.
-</Step>
-</Steps>
+1. **Inspect.** The agent runs `model_inspect` on the model on the stage: missing bones, expressions that do nothing, which ARKit names are missing for perfect sync.
+
+2. **Quick fixes first.** If shapes only have the wrong names, the agent runs `model_doctor` (plan, then `apply`) and skips Blender for those.
+
+3. **Fix in Blender** (or the tool you made the model with), then export the `.vrm` again.
+
+4. **Re-import.** The agent runs `library_import` with the new file. A re-exported file becomes a new library entry.
+
+5. **Verify.** The agent runs `expression_sweep` over the ARKit set to check that every perfect-sync shape moves the face, and on the correct side.
 
 ## Security
 

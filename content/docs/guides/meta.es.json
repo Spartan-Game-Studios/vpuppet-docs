@@ -1,4 +1,8 @@
 {
   "title": "Guías",
-  "pages": ["vroid", "daz3d", "metahuman"]
+  "pages": [
+    "vroid",
+    "daz3d",
+    "metahuman"
+  ]
 }

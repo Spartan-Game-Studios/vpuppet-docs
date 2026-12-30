@@ -5,7 +5,7 @@ description: Face and perfect sync, body, hands and gestures, smoothing, and per
 
 VPuppet tracks you with Google MediaPipe, on your own computer. Pick how much of you it follows in **01 TRACKING**: **FACE** (`1`), **+BODY** (`2`) or **+HANDS** (`3`).
 
-## Face [#face]
+## Face
 
 MediaPipe reads 52 ARKit blendshapes (blinks, eyebrows, jaw, mouth shapes...) and the head's rotation from every frame. How they reach your avatar depends on the model.
 
@@ -46,11 +46,11 @@ Legs are never tracked: they stay in an idle stance or follow an emote.
 
 Every finger joint is driven, including the thumb's twist, so pinches and opposition read. Hands run in parallel with the body and both hands are searched for every frame, including low in the frame, in front of the body or near the face.
 
-In +HANDS mode VPuppet recognises seven gestures per hand: **fist**, **open palm**, **point**, **peace**, **thumbs up**, **OK** and **rock**. They are held briefly before they register, so they don't flicker. You can see them in the debug overlay (`D`) and bind them to emotes and expressions in [HOTKEYS](./motion.mdx#hotkeys).
+In +HANDS mode VPuppet recognises seven gestures per hand: **fist**, **open palm**, **point**, **peace**, **thumbs up**, **OK** and **rock**. They are held briefly before they register, so they don't flicker. You can see them in the debug overlay (`D`) and bind them to emotes and expressions in [HOTKEYS](./motion#hotkeys).
 
-<Callout type="warn" title="What hand tracking finds hard">
+**What hand tracking finds hard.**
 Crossed arms and hands pressed against the face are often lost, because MediaPipe's palm detector rarely fires there. Wide sleeves or capes over the shoulders can hide the elbow from the pose model, which then places raised arms lower than they are.
-</Callout>
+
 
 ## Smoothing
 
@@ -58,7 +58,7 @@ One **SMOOTHING** slider sets how much tracking is filtered. Lower is more respo
 
 ## Calibration
 
-**CALIBRATE** (`C`) stores your neutral face, head angle and gaze as zero; **CLR** clears it. See [Getting started](./getting-started.mdx#calibrate).
+**CALIBRATE** (`C`) stores your neutral face, head angle and gaze as zero; **CLR** clears it. See [Getting started](./getting-started#calibrate).
 
 ## Per-blendshape gain and curve (FACE window) [#face-window]
 

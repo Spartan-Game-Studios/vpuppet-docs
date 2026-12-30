@@ -9,20 +9,14 @@ VPuppet 可以通过 **VMC 协议**（基于 UDP 的 OSC）把模型的骨骼和
 
 ![VMC 窗口：VMC 输出，以及选择各部位由谁驱动的 VMC 输入](/screenshots/zh-CN/vmc.webp)
 
-<Steps>
-<Step>
-在 VPuppet 中打开 **VMC**（`N`）。设置接收端的 **HOST** 和 **PORT**。
+1. 在 VPuppet 中打开 **VMC**（`N`）。设置接收端的 **HOST** 和 **PORT**。
 
-- 默认值 `127.0.0.1:39539` 是常用的 VMC 接收端口（VSeeFace、Warudo、VNyan、VMC4U 等均使用），用于同一台电脑。
-- 如果接收端在另一台电脑上，请填写那台电脑的局域网 IP 地址。
-</Step>
-<Step>
-勾选 **SEND VMC (OSC/UDP)**（`V`）。
-</Step>
-<Step>
-在接收端应用中，于同一端口启用 VMC / OSC 接收，并在其中加载同一个模型。
-</Step>
-</Steps>
+   - 默认值 `127.0.0.1:39539` 是常用的 VMC 接收端口（VSeeFace、Warudo、VNyan、VMC4U 等均使用），用于同一台电脑。
+   - 如果接收端在另一台电脑上，请填写那台电脑的局域网 IP 地址。
+
+2. 勾选 **SEND VMC (OSC/UDP)**（`V`）。
+
+3. 在接收端应用中，于同一端口启用 VMC / OSC 接收，并在其中加载同一个模型。
 
 **TX** 读数显示已发送的帧数和字节数。"Nothing listening"（无人监听）错误会被计数，但不会停止发送，因此你可以稍后再启动接收端。
 
@@ -32,13 +26,13 @@ VPuppet 可以通过 **VMC 协议**（基于 UDP 的 OSC）把模型的骨骼和
 - **混合形状：** 使用模型自己的表情名称。预设模型使用 VRM 0.x 名称（`Blink`、`Blink_L`、`A`、`I`、`U`、`E`、`O`、`Joy`、`Angry`、`Sorrow`、`Fun`、`Surprised`……）；perfect sync 模型发送 ARKit 名称。
 - **ALSO SEND VRM PRESETS**（同时发送 VRM 预设，默认开启）：perfect sync 模型还会发送由 ARKit 值推导出的 13 个 VRM 预设（`Blink`、`Blink_L`、`Blink_R`、`A`、`I`、`U`、`E`、`O`、`Joy`、`Angry`、`Sorrow`、`Fun`、`Surprised`），让只读取预设的接收端不会看到一张僵住的脸。ARKit 值仍会照常发送。
 
-<Callout title="VSeeFace 与 perfect sync">
+**VSeeFace 与 perfect sync.**
 要在 VSeeFace 中使用 ARKit 混合形状，请在那里为接收模型启用 perfect sync。
-</Callout>
+
 
 数据包保持足够小，因此不仅能在本机传输，也能跨越真实网络。
 
-## 接收 VMC（身体追踪器、手机应用）[#vmc-in]
+## 接收 VMC（身体追踪器、手机应用） [#vmc-in]
 
 VPuppet 也可以**接收** VMC：让身体追踪器或手机应用驱动虚拟形象的一部分，其余部分仍由摄像头驱动。
 

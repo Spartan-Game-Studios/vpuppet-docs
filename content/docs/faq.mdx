@@ -33,7 +33,7 @@ No. Until the 100 hours are used up it's the full app.
 - **Update VPuppet.** Older Steam builds for Linux left out the parts WebKit needs to see cameras, so every camera was missing: NO CAMERA FOUND, or NO CAMERA in the SOURCE list. In Steam, check VPuppet has updated (the 19 December 2026 update or later), then start it again. The same update fixes tracking that stopped at NO FACE TO CALIBRATE or TRACKER ERROR on Linux.
 - **Check the camera works outside VPuppet.** Open your desktop's camera app (Cheese on GNOME, Kamoso on KDE), or run `v4l2-ctl --list-devices` in a terminal (it's in the `v4l-utils` package): your webcam should be listed with a `/dev/video` device. If it isn't there either, the problem is the camera or its driver, not VPuppet.
 - **Close other apps using the camera.** On Linux a webcam usually serves one app at a time. Close the video-call app or browser tab, then press **START CAMERA** in **SOURCE**.
-- **Pick your webcam, not VPuppet.** Once the [virtual camera](./virtual-camera.mdx#setup) is set up, a camera called **VPuppet** can appear in SOURCE while CAMERA OUTPUT is on. That's VPuppet's own output: choose your real webcam.
+- **Pick your webcam, not VPuppet.** Once the [virtual camera](./virtual-camera#setup) is set up, a camera called **VPuppet** can appear in SOURCE while CAMERA OUTPUT is on. That's VPuppet's own output: choose your real webcam.
 - **Still stuck?** Press `F1`, then **REPORT A BUG**, and paste the report in #bug-reports on the Discord (see [How do I report a bug?](#report-a-bug)). It includes your distribution, desktop session and camera state, which is what we need to help.
 
 ### Tracking is slow or laggy
@@ -59,7 +59,7 @@ Sit as you usually do, eyes open, mouth closed, and press **CALIBRATE** (`C`).
   - The EXTENSION line must read **ACTIVE**. If it says it's waiting for approval, click **OPEN SETTINGS** and approve it.
   - If it says a restart is needed, restart your Mac.
 - **Windows:** click **REGISTER CAMERA** and accept the administrator prompt. 32-bit apps can't see the camera.
-- **Linux:** press **SET UP CAMERA** in the panel, or switch CAMERA OUTPUT on (`W`): the CAMERA SETUP window opens when there is no camera yet. Keep **KEEP THE CAMERA AFTER A RESTART** ticked so it survives a reboot. See [One-time setup](./virtual-camera.mdx#setup). The camera is called **VPuppet**.
+- **Linux:** press **SET UP CAMERA** in the panel, or switch CAMERA OUTPUT on (`W`): the CAMERA SETUP window opens when there is no camera yet. Keep **KEEP THE CAMERA AFTER A RESTART** ticked so it survives a reboot. See [One-time setup](./virtual-camera#setup). The camera is called **VPuppet**.
 
 ### The camera shows WAITING FOR FRAMES
 
@@ -89,7 +89,7 @@ Any `.vrm` file, VRM 0.x or 1.0. VPuppet ships no avatar. Check each model's lic
 
 ### Can I use FBX or glTF avatars?
 
-Avatars must be VRM. `.fbx` and `.glb` files are used for animation clips and 3D scenes. To turn another model into a VRM, see the [guides](./guides/vroid.mdx).
+Avatars must be VRM. `.fbx` and `.glb` files are used for animation clips and 3D scenes. To turn another model into a VRM, see the [guides](./guides/vroid).
 
 ### I used "Puppet" before
 

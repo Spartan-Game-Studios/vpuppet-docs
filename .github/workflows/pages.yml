@@ -18,20 +18,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      BLOODY: 0.3.2
+      BLOODY_SHA256: e8ee56607049bf48bf3a49a1379af4e756d2dda7494cc89405b24c4eacb3d2a8
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm types:check
-      - run: pnpm build
+          fetch-depth: 0 # for the days pages changed
+      - name: Get BloodyDocs
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/bloody.tar.gz" "https://github.com/madster456/bloody/releases/download/v$BLOODY/bloody-$BLOODY-linux-x64.tar.gz"
+          echo "$BLOODY_SHA256  $RUNNER_TEMP/bloody.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/bloody.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/bloody-$BLOODY-linux-x64" >> "$GITHUB_PATH"
+      - run: node scripts/pack-downloads.mjs
+      - run: node scripts/ask-copies.mjs --check
+      - run: find content -name '*.mdx' -delete # the strict check minds files it does not read
+      - run: bloody check --strict
+      - run: bloody build
+      - run: node scripts/footer-links.mjs
+      - run: node scripts/old-addresses.mjs
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build/client
+          path: out
 
   deploy:
     if: github.event_name != 'pull_request'

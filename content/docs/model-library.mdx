@@ -22,7 +22,7 @@ Each card shows:
 
 - a bust thumbnail rendered at import, the name and the author;
 - VRM 0.x or 1.0;
-- `PERFECT SYNC n/52` or `PRESETS n/13` (see [Tracking](./tracking.mdx#face));
+- `PERFECT SYNC n/52` or `PRESETS n/13` (see [Tracking](./tracking#face));
 - spring-bone chains, triangle count and file size;
 - a licence badge, a favourite star and when you last used it;
 - a `!` marker when VPuppet found a serious authoring problem (see [Model checks](#model-checks)).
@@ -49,7 +49,7 @@ Each card also has **RENAME**, **RE-RENDER THUMBNAIL**, **SHOW IN FOLDER** and *
 | `I` | Import |
 | `Esc` | Back to the stage |
 
-## Licence badges [#licence-badges]
+## Licence badges
 
 Every VRM carries its author's terms of use in its metadata. VPuppet reads them (VRM 1.0 and 0.x) and shows them in plain language in the card's **LICENCE** drawer and in the stage's **MODEL INFO** window (`I`, or click the model name in the bottom bar). The badge summarises them:
 
@@ -65,11 +65,11 @@ Every VRM carries its author's terms of use in its metadata. VPuppet reads them 
 
 AUTHOR ONLY and LICENSED ONLY show in the accent colour, and loading such a model shows a one-time notice.
 
-<Callout title="Information, not DRM">
+**Information, not DRM.**
 VPuppet never refuses to load a model. The badge tells you what the author wrote; following those terms is up to you.
-</Callout>
 
-## Model checks [#model-checks]
+
+## Model checks
 
 When a model loads, VPuppet looks for authoring problems it can detect reliably and lists them under **MODEL CHECKS** in MODEL INFO. The serious ones also appear on the library card:
 
@@ -82,7 +82,7 @@ When a model loads, VPuppet looks for authoring problems it can detect reliably 
 
 VPuppet never edits your model to "fix" these; fix them in the tool you made the model with.
 
-## Model doctor [#model-doctor]
+## Model doctor
 
 ![MODEL DOCTOR listing ARKit shapes it can rename or wire up, and the licence section](/screenshots/en/model-doctor.webp)
 
@@ -91,7 +91,7 @@ Card menu (`•••`) → **MODEL DOCTOR** fixes a model without opening Blend
 - **Perfect sync:** finds ARKit shapes that are spelled differently (`eyeBlink_L`, `blendShape1.jawOpen`, `facs_bs_cheekPuff`) or that exist only as morph targets with no VRM expression (common in Blender, Daz and MetaHuman exports), and gives them the ARKit names VPuppet tracks. Each fix is listed as RENAME or NEW; untick any you don't want. Shapes the model doesn't have at all still have to be sculpted in Blender.
 - **Licence:** for a model you made or own, tick **I MADE THIS MODEL OR OWN ITS RIGHTS** and pick terms (CC0, CC BY, personal use, only me), with name, authors and version. Changing the licence of someone else's model doesn't change what its author allows.
 
-**SAVE AS NEW MODEL** adds the fixed copy to the library; **EXPORT .VRM…** saves it as a file. An AI agent can do the same through the `model_doctor` tool (see [Connect an AI agent](./mcp.mdx#workflow)).
+**SAVE AS NEW MODEL** adds the fixed copy to the library; **EXPORT .VRM…** saves it as a file. An AI agent can do the same through the `model_doctor` tool (see [Connect an AI agent](./mcp#workflow)).
 
 ## Where the library lives
 

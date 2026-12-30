@@ -1,0 +1,175 @@
+{
+  "$schema": "https://bloodydocs.com/bloody.schema.json",
+  "title": "VPuppet",
+  "titleTemplate": "%s · VPuppet",
+  "description": "A webcam VTuber app: load a VRM avatar and drive its face, body and hands live from an ordinary webcam.",
+  "origin": "https://vpuppet.spartangamestudios.com",
+  "trailingSlash": true,
+  "favicon": "/icon.png",
+  "content": "content",
+  "baseUrl": "",
+  "locales": [
+    {
+      "code": "en",
+      "name": "English",
+      "description": "A webcam VTuber app: load a VRM avatar and drive its face, body and hands live from an ordinary webcam.",
+      "links": [
+        {
+          "text": "Docs",
+          "url": "/docs"
+        },
+        {
+          "text": "Blog",
+          "url": "/blog"
+        },
+        {
+          "text": "Steam",
+          "url": "https://store.steampowered.com/app/5540350/"
+        }
+      ],
+      "footer": "Built with Love ❤️ and Blood"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "description": "Приложение для VTuber с веб-камерой: загрузите VRM-аватар и управляйте его лицом, телом и руками в реальном времени с обычной веб-камеры.",
+      "links": [
+        {
+          "text": "Документация",
+          "url": "/ru/docs"
+        },
+        {
+          "text": "Блог",
+          "url": "/ru/blog"
+        },
+        {
+          "text": "Steam",
+          "url": "https://store.steampowered.com/app/5540350/"
+        }
+      ],
+      "labels": {
+        "search": "Поиск",
+        "searchHint": "Поиск по документации",
+        "searchEmpty": "Ничего не найдено. Попробуйте меньше слов или другие слова.",
+        "searchStart": "Введите запрос.",
+        "onThisPage": "На этой странице",
+        "previous": "Назад",
+        "next": "Далее",
+        "updated": "Обновлено",
+        "edit": "Изменить страницу",
+        "copyPage": "Копировать страницу",
+        "copied": "Скопировано",
+        "viewMarkdown": "Открыть как Markdown",
+        "allPages": "Список всех страниц",
+        "menu": "Меню",
+        "theme": "Сменить тему",
+        "language": "Язык",
+        "skip": "К содержанию",
+        "missingTitle": "Страница не найдена",
+        "missingText": "Возможно, страницу переместили или переименовали.",
+        "missingHome": "На первую страницу",
+        "themeLight": "Светлая тема",
+        "themeDark": "Тёмная тема",
+        "themeSystem": "Системная тема",
+        "close": "Закрыть",
+        "pages": "Страницы",
+        "links": "Ссылки",
+        "section": "Раздел",
+        "breadcrumb": "Путь к странице",
+        "sidebar": "Показать или скрыть боковую панель",
+        "pageActions": "Другие действия со страницей",
+        "copyFailed": "Не удалось скопировать",
+        "openClaude": "Открыть в Claude",
+        "openChatgpt": "Открыть в ChatGPT",
+        "ask": "У меня вопросы об этой странице документации. Сначала прочитай её:",
+        "searchAll": "Везде",
+        "searchRecent": "Недавние запросы",
+        "searchClear": "Очистить",
+        "searchLoading": "Загрузка индекса",
+        "searchError": "Не удалось загрузить поисковый индекс.",
+        "searchRetry": "Повторить",
+        "searchMove": "Выбор",
+        "searchOpen": "Открыть",
+        "note": "Примечание",
+        "info": "Информация",
+        "tip": "Совет",
+        "success": "Готово",
+        "important": "Важно",
+        "warning": "Внимание",
+        "caution": "Осторожно",
+        "danger": "Опасно",
+        "error": "Ошибка",
+        "details": "Подробности",
+        "copyCode": "Копировать код",
+        "taskDone": "Готово",
+        "taskOpen": "Не сделано",
+        "picture": "Изображение",
+        "pictures": "Изображения",
+        "picturePrevious": "Предыдущее изображение",
+        "pictureNext": "Следующее изображение",
+        "pictureOf": "{1} из {2}",
+        "pictureEnlarge": "{1} (увеличить)",
+        "loading": "Загрузка",
+        "day": "{day} {month} {year} г.",
+        "months": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря"
+      },
+      "footer": "Сделано с любовью ❤️ и Blood"
+    },
+    {
+      "code": "zh-CN",
+      "name": "简体中文",
+      "description": "一款网络摄像头 VTuber 应用：加载 VRM 模型，用普通网络摄像头实时驱动它的面部、身体和双手。",
+      "links": [
+        {
+          "text": "文档",
+          "url": "/zh-CN/docs"
+        },
+        {
+          "text": "博客",
+          "url": "/zh-CN/blog"
+        },
+        {
+          "text": "Steam",
+          "url": "https://store.steampowered.com/app/5540350/"
+        }
+      ],
+      "footer": "用心打造：爱 ❤️ 与 Blood"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "description": "Una app de VTuber con webcam: carga un avatar VRM y mueve su cara, su cuerpo y sus manos en directo con una webcam normal.",
+      "links": [
+        {
+          "text": "Documentación",
+          "url": "/es/docs"
+        },
+        {
+          "text": "Blog",
+          "url": "/es/blog"
+        },
+        {
+          "text": "Steam",
+          "url": "https://store.steampowered.com/app/5540350/"
+        }
+      ],
+      "footer": "Hecho con amor ❤️ y Blood"
+    }
+  ],
+  "theme": {
+    "layout": "window",
+    "radius": "square",
+    "neutral": "warm",
+    "accent": "#ff3b00"
+  },
+  "style": "style.css",
+  "head": "head.html",
+  "feeds": [
+    {
+      "path": "/blog/feed",
+      "title": "VPuppet blog",
+      "folder": "blog"
+    }
+  ],
+  "logo": "logo.svg"
+}

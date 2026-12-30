@@ -1,0 +1,8 @@
+{
+  "title": "博客",
+  "root": true,
+  "pages": [
+    "index",
+    "face-update"
+  ]
+}

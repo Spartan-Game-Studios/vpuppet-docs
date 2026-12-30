@@ -22,7 +22,7 @@ Cada tarjeta muestra:
 
 - una miniatura de busto generada al importar, el nombre y el autor;
 - VRM 0.x o 1.0;
-- `PERFECT SYNC n/52` o `PRESETS n/13` (consulta [Seguimiento](./tracking.mdx#face));
+- `PERFECT SYNC n/52` o `PRESETS n/13` (consulta [Seguimiento](/docs/tracking#face));
 - las cadenas de spring bones, el número de triángulos y el tamaño del archivo;
 - una insignia de licencia, una estrella de favorito y cuándo lo usaste por última vez;
 - una marca `!` cuando VPuppet encuentra un problema de creación grave (consulta [Comprobaciones del modelo](#model-checks)).
@@ -65,9 +65,9 @@ Cada VRM lleva en sus metadatos las condiciones de uso de su autor. VPuppet las 
 
 AUTHOR ONLY y LICENSED ONLY se muestran en el color de acento, y al cargar un modelo así aparece un aviso una sola vez.
 
-<Callout title="Información, no DRM">
+**Información, no DRM.**
 VPuppet nunca se niega a cargar un modelo. La insignia te dice lo que escribió el autor; cumplir esas condiciones es cosa tuya.
-</Callout>
+
 
 ## Comprobaciones del modelo [#model-checks]
 
@@ -91,7 +91,7 @@ Menú de la tarjeta (`•••`) → **DOCTOR DE MODELOS** corrige un modelo si
 - **Perfect sync:** encuentra formas ARKit escritas de otra manera (`eyeBlink_L`, `blendShape1.jawOpen`, `facs_bs_cheekPuff`) o que solo existen como morph targets sin expresión VRM (algo habitual en exportaciones de Blender, Daz y MetaHuman), y les da los nombres ARKit que sigue VPuppet. Cada corrección aparece como RENOMBRAR o NUEVA; desmarca las que no quieras. Las formas que el modelo no tiene en absoluto siguen teniendo que esculpirse en Blender.
 - **Licencia:** para un modelo que hiciste o cuyos derechos tienes, marca **HICE ESTE MODELO O TENGO SUS DERECHOS** y elige las condiciones (CC0, CC BY, uso personal, solo yo), con nombre, autores y versión. Cambiar la licencia del modelo de otra persona no cambia lo que su autor permite.
 
-**GUARDAR COMO NUEVO MODELO** añade la copia corregida a la biblioteca; **EXPORTAR .VRM…** la guarda como archivo. Un agente de IA puede hacer lo mismo con la herramienta `model_doctor` (consulta [Conectar un agente de IA](./mcp.mdx#workflow)).
+**GUARDAR COMO NUEVO MODELO** añade la copia corregida a la biblioteca; **EXPORTAR .VRM…** la guarda como archivo. Un agente de IA puede hacer lo mismo con la herramienta `model_doctor` (consulta [Conectar un agente de IA](/docs/mcp#workflow)).
 
 ## Dónde se guarda la biblioteca
 
