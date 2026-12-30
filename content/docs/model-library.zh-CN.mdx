@@ -22,7 +22,7 @@ VPuppet 会保存每个模型的副本，因此移动或删除原文件都没有
 
 - 导入时渲染的半身缩略图、名称和作者；
 - VRM 0.x 或 1.0；
-- `PERFECT SYNC n/52` 或 `PRESETS n/13`（参见[追踪](./tracking.mdx#face)）；
+- `PERFECT SYNC n/52` 或 `PRESETS n/13`（参见[追踪](/docs/tracking#face)）；
 - 弹簧骨骼链数、三角面数和文件大小；
 - 许可徽章、收藏星标和上次使用时间；
 - 当 VPuppet 发现严重的制作问题时显示 `!` 标记（参见[模型检查](#model-checks)）。
@@ -65,9 +65,9 @@ VPuppet 会保存每个模型的副本，因此移动或删除原文件都没有
 
 AUTHOR ONLY 和 LICENSED ONLY 以强调色显示，加载此类模型时会显示一次提示。
 
-<Callout title="仅供参考，不是 DRM">
+**仅供参考，不是 DRM.**
 VPuppet 从不拒绝加载模型。徽章告诉你作者写了什么；是否遵守这些条款由你负责。
-</Callout>
+
 
 ## 模型检查 [#model-checks]
 
@@ -91,7 +91,7 @@ VPuppet 从不修改你的模型来"修复"这些问题；请在制作模型的�
 - **完美同步：** 找出写法不同的 ARKit 形态键（`eyeBlink_L`、`blendShape1.jawOpen`、`facs_bs_cheekPuff`），或只作为变形目标存在、没有 VRM 表情的形态键（Blender、Daz 和 MetaHuman 导出的模型中很常见），并改成 VPuppet 追踪的 ARKit 名称。每项修复都标为“改名”或“新建”，不需要的可以取消勾选。模型中完全没有的形态键仍需在 Blender 中制作。
 - **许可：** 对于你自己制作或拥有权利的模型，勾选 **这个模型是我制作的，或我拥有其权利**，然后选择条款（CC0、CC BY、个人使用、仅限本人），并填写名称、作者和版本。修改别人模型的许可并不会改变原作者允许的范围。
 
-**另存为新模型** 会把修复后的副本加入模型库；**导出 .VRM…** 会把它保存为文件。AI 智能体也可以通过 `model_doctor` 工具完成同样的操作（见[连接 AI 智能体](./mcp.mdx#workflow)）。
+**另存为新模型** 会把修复后的副本加入模型库；**导出 .VRM…** 会把它保存为文件。AI 智能体也可以通过 `model_doctor` 工具完成同样的操作（见[连接 AI 智能体](/docs/mcp#workflow)）。
 
 ## 模型库的存放位置
 

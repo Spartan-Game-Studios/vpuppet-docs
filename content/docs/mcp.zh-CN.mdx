@@ -16,16 +16,11 @@ VPuppet 可以运行一个本地 [MCP](https://modelcontextprotocol.io)（Model 
 
 ## 开启
 
-<Steps>
-<Step>
-打开 **VMC** 窗口（`N`），找到 **AI AGENTS (MCP)**（AI 智能体）部分。
-</Step>
-<Step>
-勾选 **ALLOW AI AGENTS (LOCAL MCP SERVER)**（允许 AI 智能体，本地 MCP 服务器）。默认关闭。
+1. 打开 **VMC** 窗口（`N`），找到 **AI AGENTS (MCP)**（AI 智能体）部分。
 
-首次开启时，VPuppet 会生成一个随机访问令牌。**PORT**（端口）默认为 `39540`，可以在同一处修改。
-</Step>
-</Steps>
+2. 勾选 **ALLOW AI AGENTS (LOCAL MCP SERVER)**（允许 AI 智能体，本地 MCP 服务器）。默认关闭。
+
+   首次开启时，VPuppet 会生成一个随机访问令牌。**PORT**（端口）默认为 `39540`，可以在同一处修改。
 
 服务器只在 VPuppet 打开且此选项开启时运行。
 
@@ -33,8 +28,8 @@ VPuppet 可以运行一个本地 [MCP](https://modelcontextprotocol.io)（Model 
 
 在 VPuppet 运行且已开启此选项后运行安装脚本。它会在你的电脑上查找 Claude Code、Cursor 和 Claude Desktop，并为每个客户端添加一个名为 `vpuppet` 的服务器。
 
-<Tabs items={['macOS / Linux', 'Windows']}>
-<Tab value="macOS / Linux">
+
+**macOS / Linux.**
 
 ```sh
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh
@@ -46,8 +41,7 @@ curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh -s -- --uninstall
 ```
 
-</Tab>
-<Tab value="Windows">
+**Windows.**
 
 在 PowerShell 中：
 
@@ -61,8 +55,7 @@ irm https://vpuppet.spartangamestudios.com/mcp/install.ps1 | iex
 $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/install.ps1 | iex
 ```
 
-</Tab>
-</Tabs>
+
 
 安装脚本会：
 
@@ -82,9 +75,9 @@ $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/i
 | `VPUPPET_MCP_PORT` | 端口（如果安装脚本无法读取） |
 | `VPUPPET_MCP_CLIENTS` | 要配置哪些客户端，例如 `"claude-code cursor"`（默认：`claude-code cursor claude-desktop`） |
 
-<Callout title="只用 Claude Code？">
+**只用 Claude Code？.**
 AI AGENTS 部分中的 **COPY CLAUDE CODE COMMAND**（复制 Claude Code 命令）会复制一条已填好当前端口和令牌的 `claude mcp add` 命令。把它粘贴到终端即可。
-</Callout>
+
 
 ## 其他客户端
 
@@ -127,23 +120,15 @@ AI AGENTS 部分中的 **COPY CLAUDE CODE COMMAND**（复制 Claude Code 命令�
 
 在智能体帮助下制作或修复虚拟形象，通常按以下循环进行：
 
-<Steps>
-<Step>
-**检查。** 智能体对舞台上的模型运行 `model_inspect`：缺少的骨骼、不起作用的表情、perfect sync 还缺哪些 ARKit 名称。
-</Step>
-<Step>
-**先做快速修复。** 如果形态键只是名字不对，智能体会运行 `model_doctor`（先计划，再 `apply`），这些问题就不必进 Blender。
-</Step>
-<Step>
-**在 Blender 中修复**（或在你制作模型的工具中），然后重新导出 `.vrm`。
-</Step>
-<Step>
-**重新导入。** 智能体用新文件运行 `library_import`。重新导出的文件会成为模型库中的一个新条目。
-</Step>
-<Step>
-**验证。** 智能体对 ARKit 表情集运行 `expression_sweep`，确认每个 perfect sync 形状都能让面部产生变化，而且发生在正确的一侧。
-</Step>
-</Steps>
+1. **检查。** 智能体对舞台上的模型运行 `model_inspect`：缺少的骨骼、不起作用的表情、perfect sync 还缺哪些 ARKit 名称。
+
+2. **先做快速修复。** 如果形态键只是名字不对，智能体会运行 `model_doctor`（先计划，再 `apply`），这些问题就不必进 Blender。
+
+3. **在 Blender 中修复**（或在你制作模型的工具中），然后重新导出 `.vrm`。
+
+4. **重新导入。** 智能体用新文件运行 `library_import`。重新导出的文件会成为模型库中的一个新条目。
+
+5. **验证。** 智能体对 ARKit 表情集运行 `expression_sweep`，确认每个 perfect sync 形状都能让面部产生变化，而且发生在正确的一侧。
 
 ## 安全
 

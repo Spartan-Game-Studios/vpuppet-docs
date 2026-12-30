@@ -16,16 +16,11 @@ Es útil para construir un avatar con la ayuda de un agente y para averiguar por
 
 ## Actívalo
 
-<Steps>
-<Step>
-Abre la ventana **VMC** (`N`) y busca la sección **AI AGENTS (MCP)** (agentes de IA).
-</Step>
-<Step>
-Marca **ALLOW AI AGENTS (LOCAL MCP SERVER)** (permitir agentes de IA, servidor MCP local). Viene desactivada por defecto.
+1. Abre la ventana **VMC** (`N`) y busca la sección **AI AGENTS (MCP)** (agentes de IA).
 
-La primera vez, VPuppet crea un token de acceso aleatorio. El puerto (**PORT**) es `39540` salvo que lo cambies ahí.
-</Step>
-</Steps>
+2. Marca **ALLOW AI AGENTS (LOCAL MCP SERVER)** (permitir agentes de IA, servidor MCP local). Viene desactivada por defecto.
+
+   La primera vez, VPuppet crea un token de acceso aleatorio. El puerto (**PORT**) es `39540` salvo que lo cambies ahí.
 
 El servidor solo funciona mientras VPuppet está abierto y esta opción está activada.
 
@@ -33,8 +28,8 @@ El servidor solo funciona mientras VPuppet está abierto y esta opción está ac
 
 Ejecuta el instalador con VPuppet abierto y la opción activada. Busca Claude Code, Cursor y Claude Desktop en tu ordenador y añade a cada uno un servidor `vpuppet`.
 
-<Tabs items={['macOS / Linux', 'Windows']}>
-<Tab value="macOS / Linux">
+
+**macOS / Linux.**
 
 ```sh
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh
@@ -46,8 +41,7 @@ Para volver a quitar las entradas:
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh -s -- --uninstall
 ```
 
-</Tab>
-<Tab value="Windows">
+**Windows.**
 
 En PowerShell:
 
@@ -61,8 +55,7 @@ Para volver a quitar las entradas:
 $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/install.ps1 | iex
 ```
 
-</Tab>
-</Tabs>
+
 
 Qué hace el instalador:
 
@@ -82,9 +75,9 @@ Opciones, como variables de entorno:
 | `VPUPPET_MCP_PORT` | El puerto, si el instalador no puede leerlo |
 | `VPUPPET_MCP_CLIENTS` | Qué clientes configurar, p. ej. `"claude-code cursor"` (por defecto: `claude-code cursor claude-desktop`) |
 
-<Callout title="¿Solo Claude Code?">
+**¿Solo Claude Code?.**
 **COPY CLAUDE CODE COMMAND** (copiar comando de Claude Code), en la sección AI AGENTS, copia un comando `claude mcp add` listo para usar con el puerto y el token actuales. Pégalo en una terminal.
-</Callout>
+
 
 ## Otros clientes
 
@@ -127,23 +120,15 @@ Cualquier cliente MCP compatible con Streamable HTTP puede conectarse:
 
 Construir o arreglar un avatar con un agente suele seguir este ciclo:
 
-<Steps>
-<Step>
-**Inspeccionar.** El agente ejecuta `model_inspect` sobre el modelo del escenario: huesos que faltan, expresiones que no hacen nada, qué nombres de ARKit faltan para perfect sync.
-</Step>
-<Step>
-**Primero las correcciones rápidas.** Si las formas solo tienen el nombre equivocado, el agente ejecuta `model_doctor` (plan y luego `apply`) y se ahorra Blender para eso.
-</Step>
-<Step>
-**Corregir en Blender** (o en la herramienta con la que hiciste el modelo) y volver a exportar el `.vrm`.
-</Step>
-<Step>
-**Volver a importar.** El agente ejecuta `library_import` con el nuevo archivo. Un archivo reexportado se convierte en una nueva entrada de la biblioteca.
-</Step>
-<Step>
-**Verificar.** El agente ejecuta `expression_sweep` sobre el conjunto de ARKit para comprobar que cada forma de perfect sync mueve la cara, y en el lado correcto.
-</Step>
-</Steps>
+1. **Inspeccionar.** El agente ejecuta `model_inspect` sobre el modelo del escenario: huesos que faltan, expresiones que no hacen nada, qué nombres de ARKit faltan para perfect sync.
+
+2. **Primero las correcciones rápidas.** Si las formas solo tienen el nombre equivocado, el agente ejecuta `model_doctor` (plan y luego `apply`) y se ahorra Blender para eso.
+
+3. **Corregir en Blender** (o en la herramienta con la que hiciste el modelo) y volver a exportar el `.vrm`.
+
+4. **Volver a importar.** El agente ejecuta `library_import` con el nuevo archivo. Un archivo reexportado se convierte en una nueva entrada de la biblioteca.
+
+5. **Verificar.** El agente ejecuta `expression_sweep` sobre el conjunto de ARKit para comprobar que cada forma de perfect sync mueve la cara, y en el lado correcto.
 
 ## Seguridad
 

@@ -3,9 +3,9 @@ title: Making an avatar with MetaHuman
 description: The general route from MetaHuman through Unreal Engine and Blender to VRM, and the licence question to settle first.
 ---
 
-<Callout type="warn" title="Check the licence first">
+**Check the licence first.**
 MetaHumans are covered by Epic Games' MetaHuman and Unreal Engine licence terms, and were originally licensed for use with Unreal Engine. Using a MetaHuman outside Unreal Engine, as a VRM in another app, **may not be permitted** under the terms that apply to you. Epic has revised these terms over time, so read the current MetaHuman and Unreal Engine EULA before you do any of this. This page is not legal advice.
-</Callout>
+
 
 This is the most involved route in these guides. The steps below are an outline; the tools change between versions, so follow each tool's current documentation for the details.
 
@@ -39,4 +39,4 @@ MetaHuman meshes and textures are built for high-end real-time rendering and are
 
 Import the `.vrm`, open **MODEL INFO** (`I`) and read **MODEL CHECKS**. The bottom bar shows `PERFECT SYNC n/52` or `PRESETS n/13`, and the FACE window (`F`) strikes through any ARKit rows the model lacks.
 
-An AI agent connected to VPuppet can run this check with you: inspect the model, re-import each new export, and test every perfect-sync shape. See [Connect an AI agent](../mcp.mdx#workflow).
+An AI agent connected to VPuppet can run this check with you: inspect the model, re-import each new export, and test every perfect-sync shape. See [Connect an AI agent](../mcp#workflow).

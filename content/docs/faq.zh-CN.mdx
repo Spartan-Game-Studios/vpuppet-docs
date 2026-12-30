@@ -33,7 +33,7 @@ description: 试用版、摄像头权限、虚拟摄像头未出现，以及其�
 - **更新 VPuppet。** 旧版 Steam Linux 构建缺少 WebKit 识别摄像头所需的组件，因此找不到任何摄像头：显示 NO CAMERA FOUND，或 SOURCE 列表中显示 NO CAMERA。请在 Steam 中确认 VPuppet 已更新（2026 年 12 月 19 日的更新或更新版本），然后重新启动。同一更新也修复了 Linux 上追踪停在 NO FACE TO CALIBRATE 或 TRACKER ERROR 的问题。
 - **在 VPuppet 之外检查摄像头。** 打开桌面自带的相机应用（GNOME 上是 Cheese，KDE 上是 Kamoso），或在终端运行 `v4l2-ctl --list-devices`（位于 `v4l-utils` 软件包）：你的摄像头应带有一个 `/dev/video` 设备出现在列表中。如果那里也没有，问题出在摄像头或其驱动，而不是 VPuppet。
 - **关闭其他正在使用摄像头的应用。** 在 Linux 上，摄像头通常一次只能被一个应用使用。关闭视频通话应用或浏览器标签页，然后在 **SOURCE** 中按 **START CAMERA**。
-- **选择你的摄像头，而不是 VPuppet。** 设置好[虚拟摄像头](./virtual-camera.mdx#setup)后，在 CAMERA OUTPUT 开启时，SOURCE 中可能出现名为 **VPuppet** 的摄像头。那是 VPuppet 自己的输出：请选择你真正的摄像头。
+- **选择你的摄像头，而不是 VPuppet。** 设置好[虚拟摄像头](/docs/virtual-camera#setup)后，在 CAMERA OUTPUT 开启时，SOURCE 中可能出现名为 **VPuppet** 的摄像头。那是 VPuppet 自己的输出：请选择你真正的摄像头。
 - **仍未解决？** 按 `F1`，然后点 **REPORT A BUG**，把报告粘贴到 Discord 的 #bug-reports（参见[如何报告错误？](#report-a-bug)）。报告包含你的发行版、桌面会话和摄像头状态，这正是我们帮助你所需要的。
 
 ### 追踪很慢或有延迟
@@ -59,7 +59,7 @@ description: 试用版、摄像头权限、虚拟摄像头未出现，以及其�
   - EXTENSION 行必须显示 **ACTIVE**。如果显示正在等待批准，请点击 **OPEN SETTINGS** 并批准。
   - 如果提示需要重启，请重启 Mac。
 - **Windows：** 点击 **REGISTER CAMERA** 并接受管理员提示。32 位应用看不到该摄像头。
-- **Linux：** 在面板中按 **SET UP CAMERA**，或打开 CAMERA OUTPUT（`W`）：如果还没有摄像头，会打开 CAMERA SETUP 窗口。保持勾选 **KEEP THE CAMERA AFTER A RESTART**，重启后摄像头仍会保留。参见[一次性设置](./virtual-camera.mdx#setup)。该摄像头名为 **VPuppet**。
+- **Linux：** 在面板中按 **SET UP CAMERA**，或打开 CAMERA OUTPUT（`W`）：如果还没有摄像头，会打开 CAMERA SETUP 窗口。保持勾选 **KEEP THE CAMERA AFTER A RESTART**，重启后摄像头仍会保留。参见[一次性设置](/docs/virtual-camera#setup)。该摄像头名为 **VPuppet**。
 
 ### 摄像头显示 WAITING FOR FRAMES
 
@@ -89,7 +89,7 @@ description: 试用版、摄像头权限、虚拟摄像头未出现，以及其�
 
 ### 可以使用 FBX 或 glTF 模型吗？
 
-模型必须是 VRM。`.fbx` 和 `.glb` 文件用于动画片段和 3D 场景。要把其他模型转换成 VRM，请参见[指南](./guides/vroid.mdx)。
+模型必须是 VRM。`.fbx` 和 `.glb` 文件用于动画片段和 3D 场景。要把其他模型转换成 VRM，请参见[指南](/docs/guides/vroid)。
 
 ### 我以前用过 "Puppet"
 

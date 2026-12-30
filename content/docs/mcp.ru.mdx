@@ -16,16 +16,11 @@ VPuppet может запускать локальный сервер [MCP](http
 
 ## Включение
 
-<Steps>
-<Step>
-Откройте окно **VMC** (`N`) и найдите раздел **AI AGENTS (MCP)** (ИИ-агенты).
-</Step>
-<Step>
-Отметьте **ALLOW AI AGENTS (LOCAL MCP SERVER)** (разрешить ИИ-агентов, локальный MCP-сервер). По умолчанию эта опция выключена.
+1. Откройте окно **VMC** (`N`) и найдите раздел **AI AGENTS (MCP)** (ИИ-агенты).
 
-При первом включении VPuppet создаёт случайный токен доступа. **PORT** (порт) — `39540`, если вы не измените его там же.
-</Step>
-</Steps>
+2. Отметьте **ALLOW AI AGENTS (LOCAL MCP SERVER)** (разрешить ИИ-агентов, локальный MCP-сервер). По умолчанию эта опция выключена.
+
+   При первом включении VPuppet создаёт случайный токен доступа. **PORT** (порт) — `39540`, если вы не измените его там же.
 
 Сервер работает, только пока VPuppet открыт и эта опция включена.
 
@@ -33,8 +28,8 @@ VPuppet может запускать локальный сервер [MCP](http
 
 Запустите установщик, когда VPuppet работает и опция включена. Он находит на компьютере Claude Code, Cursor и Claude Desktop и добавляет в каждый сервер `vpuppet`.
 
-<Tabs items={['macOS / Linux', 'Windows']}>
-<Tab value="macOS / Linux">
+
+**macOS / Linux.**
 
 ```sh
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh
@@ -46,8 +41,7 @@ curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh
 curl -fsSL https://vpuppet.spartangamestudios.com/mcp/install.sh | sh -s -- --uninstall
 ```
 
-</Tab>
-<Tab value="Windows">
+**Windows.**
 
 В PowerShell:
 
@@ -61,8 +55,7 @@ irm https://vpuppet.spartangamestudios.com/mcp/install.ps1 | iex
 $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/install.ps1 | iex
 ```
 
-</Tab>
-</Tabs>
+
 
 Что делает установщик:
 
@@ -82,9 +75,9 @@ $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/i
 | `VPUPPET_MCP_PORT` | Порт, если установщик не может его прочитать |
 | `VPUPPET_MCP_CLIENTS` | Какие клиенты настраивать, например `"claude-code cursor"` (по умолчанию: `claude-code cursor claude-desktop`) |
 
-<Callout title="Только Claude Code?">
+**Только Claude Code?.**
 Кнопка **COPY CLAUDE CODE COMMAND** в разделе AI AGENTS копирует готовую команду `claude mcp add` с текущим портом и токеном. Вставьте её в терминал.
-</Callout>
+
 
 ## Другие клиенты
 
@@ -127,23 +120,15 @@ $env:VPUPPET_MCP_UNINSTALL = 1; irm https://vpuppet.spartangamestudios.com/mcp/i
 
 Сборка или исправление аватара с агентом обычно идёт по такому кругу:
 
-<Steps>
-<Step>
-**Проверка.** Агент запускает `model_inspect` для модели на сцене: недостающие кости, выражения, которые ничего не делают, каких имён ARKit не хватает для perfect sync.
-</Step>
-<Step>
-**Сначала быстрые исправления.** Если у форм просто не те имена, агент запускает `model_doctor` (план, затем `apply`) и обходится без Blender.
-</Step>
-<Step>
-**Исправление в Blender** (или в программе, в которой вы делали модель), затем повторный экспорт `.vrm`.
-</Step>
-<Step>
-**Повторный импорт.** Агент запускает `library_import` с новым файлом. Заново экспортированный файл становится новой записью в библиотеке.
-</Step>
-<Step>
-**Проверка результата.** Агент запускает `expression_sweep` по набору ARKit, чтобы убедиться, что каждая форма perfect sync двигает лицо и с правильной стороны.
-</Step>
-</Steps>
+1. **Проверка.** Агент запускает `model_inspect` для модели на сцене: недостающие кости, выражения, которые ничего не делают, каких имён ARKit не хватает для perfect sync.
+
+2. **Сначала быстрые исправления.** Если у форм просто не те имена, агент запускает `model_doctor` (план, затем `apply`) и обходится без Blender.
+
+3. **Исправление в Blender** (или в программе, в которой вы делали модель), затем повторный экспорт `.vrm`.
+
+4. **Повторный импорт.** Агент запускает `library_import` с новым файлом. Заново экспортированный файл становится новой записью в библиотеке.
+
+5. **Проверка результата.** Агент запускает `expression_sweep` по набору ARKit, чтобы убедиться, что каждая форма perfect sync двигает лицо и с правильной стороны.
 
 ## Безопасность
 

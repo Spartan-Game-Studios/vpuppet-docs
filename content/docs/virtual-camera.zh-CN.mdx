@@ -15,51 +15,37 @@ VPuppet 可以显示为一个名为 **VPuppet Virtual Camera** 的摄像头，�
 
 面板会告诉你系统还缺什么，并提供相应的按钮。
 
-<Tabs items={['macOS', 'Windows', 'Linux']}>
-<Tab value="macOS">
+
+**macOS.**
 
 需要 macOS 12.3 或更高版本，以及已签名的版本（Steam 版本已签名）。
 
-<Steps>
-<Step>
-把 **VPuppet.app** 移到 **/Applications** 并从那里打开。macOS 只会从 /Applications 中的应用安装摄像头扩展。
-</Step>
-<Step>
-在 **VIRTUAL CAM** 中，点击 **EXTENSION** 行上的 **INSTALL**。
-</Step>
-<Step>
-批准安装。点击面板中的 **OPEN SETTINGS** 跳转到相应页面：
+1. 把 **VPuppet.app** 移到 **/Applications** 并从那里打开。macOS 只会从 /Applications 中的应用安装摄像头扩展。
 
-- macOS 15 及更高版本：**系统设置 → 通用 → 登录项与扩展 → 摄像头扩展**，然后打开 **VPuppet**。
-- macOS 13–14：**系统设置 → 隐私与安全性**，在关于 VPuppet 系统软件的提示下点击**允许**。
-</Step>
-<Step>
-EXTENSION 行显示 **ACTIVE**。打开 **CAMERA OUTPUT**（摄像头输出，`W`）。
-</Step>
-</Steps>
+2. 在 **VIRTUAL CAM** 中，点击 **EXTENSION** 行上的 **INSTALL**。
+
+3. 批准安装。点击面板中的 **OPEN SETTINGS** 跳转到相应页面：
+
+   - macOS 15 及更高版本：**系统设置 → 通用 → 登录项与扩展 → 摄像头扩展**，然后打开 **VPuppet**。
+   - macOS 13–14：**系统设置 → 隐私与安全性**，在关于 VPuppet 系统软件的提示下点击**允许**。
+
+4. EXTENSION 行显示 **ACTIVE**。打开 **CAMERA OUTPUT**（摄像头输出，`W`）。
 
 摄像头只在 VPuppet 发送时存在。关闭输出或退出 VPuppet 后，**VPuppet Virtual Camera** 会从所有应用的摄像头列表中消失，因此不会留下卡住或黑屏的摄像头。如果某个应用显示 **VPUPPET / WAITING FOR FRAMES**，说明摄像头存在，但还没有收到画面。
 
 当应用更新改变了扩展时，EXTENSION 行还会显示 **NEEDS UPDATE**（点击 **UPDATE**），以及 **UNINSTALL**（按两次确认；macOS 可能会要求输入管理员密码）。把 VPuppet.app 从 /Applications 中移除也会移除该扩展。
 
-</Tab>
-<Tab value="Windows">
+**Windows.**
 
 Windows 10 或 11。
 
-<Steps>
-<Step>
-在 **VIRTUAL CAM** 中点击 **REGISTER CAMERA**（注册摄像头），并接受管理员提示。只需操作一次。
-</Step>
-<Step>
-打开 **CAMERA OUTPUT**（`W`）。
-</Step>
-</Steps>
+1. 在 **VIRTUAL CAM** 中点击 **REGISTER CAMERA**（注册摄像头），并接受管理员提示。只需操作一次。
+
+2. 打开 **CAMERA OUTPUT**（`W`）。
 
 只有 64 位的摄像头应用可以使用该摄像头。
 
-</Tab>
-<Tab value="Linux">
+**Linux.**
 
 Linux 需要 v4l2loopback 驱动，其他应用才能把 VPuppet 识别为摄像头。VPuppet 会替你完成设置：
 
@@ -79,8 +65,7 @@ echo 'options v4l2loopback devices=1 video_nr=10 card_label=VPuppet exclusive_ca
 
 在 Fedora 上，驱动来自 RPM Fusion，请先启用它。开启安全启动时，在本机编译的驱动（DKMS）需要先登记签名密钥才能加载；如果出现这种情况，窗口会提示你。
 
-</Tab>
-</Tabs>
+
 
 ## 在应用中使用
 
@@ -96,28 +81,20 @@ VPuppet 的窗口被最小化、隐藏或遮挡时，仍会继续追踪、渲染
 
 此方案适用于所有操作系统，无需安装摄像头驱动。
 
-<Steps>
-<Step>
-在 VPuppet 中选择背景。**COLOUR** 绿色（`#00ff00`）最容易抠像。
-</Step>
-<Step>
-按 `H` 进入捕获视图：只留下模型。
-</Step>
-<Step>
-在 OBS 中添加窗口捕获来源并选择 VPUPPET 窗口：macOS 上为 **macOS Screen Capture**（方式选 *Window Capture*），Windows 上为 **Window Capture**，Linux 上为 **Window Capture (Xcomposite)**。
-</Step>
-<Step>
-如使用绿色背景：右键点击来源 → **Filters** → **+** → **Chroma Key**（键色选绿色）。
-</Step>
-<Step>
-在 OBS 中点击 **Start Virtual Camera**，并在视频应用中选择 **OBS Virtual Camera**。
-</Step>
-</Steps>
+1. 在 VPuppet 中选择背景。**COLOUR** 绿色（`#00ff00`）最容易抠像。
 
-<Callout title="透明捕获">
+2. 按 `H` 进入捕获视图：只留下模型。
+
+3. 在 OBS 中添加窗口捕获来源并选择 VPUPPET 窗口：macOS 上为 **macOS Screen Capture**（方式选 *Window Capture*），Windows 上为 **Window Capture**，Linux 上为 **Window Capture (Xcomposite)**。
+
+4. 如使用绿色背景：右键点击来源 → **Filters** → **+** → **Chroma Key**（键色选绿色）。
+
+5. 在 OBS 中点击 **Start Virtual Camera**，并在视频应用中选择 **OBS Virtual Camera**。
+
+**透明捕获.**
 CLEAR 会让窗口透明，但 OBS 能否保留透明度取决于操作系统和捕获方式（Linux 还需要合成器）。色键抠像才是可靠的方案。
-</Callout>
+
 
 ## 故障排除
 
-参见常见问题中的 [VPuppet Virtual Camera 没有出现在列表中](./faq.mdx#vcam-not-listed)。
+参见常见问题中的 [VPuppet Virtual Camera 没有出现在列表中](/docs/faq#vcam-not-listed)。

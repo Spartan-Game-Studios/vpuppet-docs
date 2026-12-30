@@ -3,9 +3,9 @@ title: Making an avatar with Daz 3D
 description: Genesis 9 from Daz Studio through Blender to a VRM with full perfect sync, with the scripts that do each step.
 ---
 
-<Callout type="warn" title="Check the licence first">
+**Check the licence first.**
 Daz content is covered by Daz's EULA, which restricts distributing and exporting its 3D assets, and some uses need an additional licence (Daz sells an Interactive License for using content in interactive software). A VRM contains the full mesh and textures, so uploading or sharing it is distributing them. Read the [Daz 3D EULA](https://www.daz3d.com/eula) and the terms of each product you use before you start. This page is not legal advice. The VRM this guide makes is marked "personal use, no redistribution" in its own licence fields.
-</Callout>
+
 
 ![The finished avatar in VPuppet: neutral, and driven by tracking (blink, tongue out)](/screenshots/guides/daz-g9-starter.webp)
 
@@ -48,9 +48,9 @@ In the **Content Library** pane, under your library's **People > Genesis 9**:
 
 Save the scene (File > Save As) in your work folder. Script: `01_build_scene.dsa`.
 
-<Callout title="Strand hair or card hair">
+**Strand hair or card hair.**
 Daz hair comes in two kinds. **Strand hair** ("dForce strand-based", like the starter Pixie Cut) is made of lines that only a renderer like Iray can draw; it needs step 5. **Card hair** is ordinary polygons and skips step 5, but is often heavy (400k+ vertices); decimate it.
-</Callout>
+
 
 ## 2. Export the .dbz
 
@@ -125,9 +125,9 @@ Everything it sets is in the **VRM** tab of the 3D view's sidebar with the armat
 
 ## 9. Check it in VPuppet
 
-Import `avatar.vrm` into the [model library](../model-library.mdx) and load it. The bottom bar should say **PERFECT SYNC 52/52**. Open **MODEL INFO** (`I`): its **MODEL CHECKS** list problems such as missing bones, a non-T rest pose or expressions that do nothing.
+Import `avatar.vrm` into the [model library](../model-library) and load it. The bottom bar should say **PERFECT SYNC 52/52**. Open **MODEL INFO** (`I`): its **MODEL CHECKS** list problems such as missing bones, a non-T rest pose or expressions that do nothing.
 
-An AI agent connected to VPuppet can check every shape for you: `expression_sweep` with the ARKit set drives each shape in turn and reports any that do nothing or are on the wrong side. See [Connect an AI agent](../mcp.mdx#workflow).
+An AI agent connected to VPuppet can check every shape for you: `expression_sweep` with the ARKit set drives each shape in turn and reports any that do nothing or are on the wrong side. See [Connect an AI agent](../mcp#workflow).
 
 ## Keep it light
 

@@ -46,11 +46,11 @@ Las piernas nunca se siguen: se quedan en una postura de reposo o siguen un emot
 
 Se controlan todas las articulaciones de los dedos, incluido el giro del pulgar, así que los pellizcos y la oposición del pulgar se aprecian. Las manos se procesan en paralelo con el cuerpo y en cada fotograma se buscan las dos, también en la parte baja del encuadre, delante del cuerpo o cerca de la cara.
 
-En el modo +HANDS, VPuppet reconoce siete gestos por mano: **puño**, **palma abierta**, **señalar**, **paz**, **pulgar arriba**, **OK** y **rock**. Deben mantenerse un instante antes de registrarse, así que no parpadean. Puedes verlos en la superposición de depuración (`D`) y asignarlos a emotes y expresiones en [HOTKEYS](./motion.mdx#hotkeys).
+En el modo +HANDS, VPuppet reconoce siete gestos por mano: **puño**, **palma abierta**, **señalar**, **paz**, **pulgar arriba**, **OK** y **rock**. Deben mantenerse un instante antes de registrarse, así que no parpadean. Puedes verlos en la superposición de depuración (`D`) y asignarlos a emotes y expresiones en [HOTKEYS](/docs/motion#hotkeys).
 
-<Callout type="warn" title="Lo que le cuesta al seguimiento de manos">
+**Lo que le cuesta al seguimiento de manos.**
 Los brazos cruzados y las manos apoyadas en la cara se pierden a menudo, porque el detector de palmas de MediaPipe rara vez las detecta ahí. Las mangas anchas o las capas sobre los hombros pueden ocultar el codo al modelo de pose, que entonces coloca los brazos levantados más bajos de lo que están.
-</Callout>
+
 
 ## Suavizado
 
@@ -58,7 +58,7 @@ Un único control deslizante, **SMOOTHING** (suavizado), fija cuánto se filtra 
 
 ## Calibración
 
-**CALIBRATE** (`C`) guarda tu cara neutra, el ángulo de la cabeza y la mirada como punto cero; **CLR** la borra. Consulta [Primeros pasos](./getting-started.mdx#calibrate).
+**CALIBRATE** (`C`) guarda tu cara neutra, el ángulo de la cabeza y la mirada como punto cero; **CLR** la borra. Consulta [Primeros pasos](/docs/getting-started#calibrate).
 
 ## Ganancia y curva por blendshape (ventana FACE) [#face-window]
 

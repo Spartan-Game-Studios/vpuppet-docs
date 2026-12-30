@@ -5,9 +5,9 @@ description: De Daz Studio a un VRM que VPuppet puede cargar, pasando por Blende
 
 Los personajes de Daz Studio se pueden convertir en avatares VRM a través de Blender. Es una ruta avanzada: cuenta con dedicar tiempo al rig, a las formas de la cara y al rendimiento.
 
-<Callout type="warn" title="Revisa primero la licencia">
+**Revisa primero la licencia.**
 El contenido de Daz está sujeto al EULA de Daz, que restringe la distribución y la exportación de sus recursos 3D, y algunos usos requieren una licencia adicional (Daz vende una Interactive License para usar contenido en software interactivo). Un VRM contiene la malla y las texturas completas, así que subirlo o compartirlo equivale a distribuirlas. Lee el [EULA de Daz 3D](https://www.daz3d.com/eula) y las condiciones de cada producto que uses antes de empezar. Esta página no es asesoramiento legal.
-</Callout>
+
 
 ## 1. De Daz Studio a Blender
 
@@ -20,7 +20,7 @@ Instala el [VRM Add-on for Blender](https://vrm-addon-for-blender.info/). Export
 - **Huesos humanoides.** Asigna los huesos de la figura a los huesos humanoides de VRM (cadera, columna, pecho, cuello, cabeza, brazos, manos, dedos, piernas, ojos). VPuppet los necesita para seguirte.
 - **Pose de reposo.** Una pose en T es la pose de reposo más segura para VRM. MODEL INFO en VPuppet avisa cuando la pose de reposo no lo es.
 - **Expresiones.** Registra las shape keys de la cara como expresiones VRM. Para **perfect sync**, crea shape keys para los 52 blendshapes de ARKit (`eyeBlinkLeft`, `jawOpen`, `mouthSmileLeft`...) asignando o combinando los morphs faciales de la figura, y registra cada una con su nombre de ARKit. VPuppet compara los nombres sin tener en cuenta mayúsculas ni signos de puntuación, así que `eyeBlinkLeft`, `EyeBlinkLeft` y `eye_blink_left` funcionan todos, y necesita al menos 40 de los 52 para tratar el modelo como perfect sync. Si no los tienes, añade al menos los presets de VRM (parpadeo, `aa` `ih` `ou` `ee` `oh`, emociones).
-- **Spring bones.** Añade cadenas de spring bones para el pelo y la ropa suelta, con colisionadores en la cabeza y el cuerpo. El [solver de tela](../physics.mdx) de VPuppet se basa en estas cadenas.
+- **Spring bones.** Añade cadenas de spring bones para el pelo y la ropa suelta, con colisionadores en la cabeza y el cuerpo. El [solver de tela](/docs/physics) de VPuppet se basa en estas cadenas.
 
 ## 3. Mantenlo ligero
 
@@ -28,6 +28,6 @@ Las figuras de Daz están pensadas para renderizar y suelen pesar mucho más de 
 
 ## 4. Compruébalo en VPuppet
 
-Importa el `.vrm` en la [biblioteca de modelos](../model-library.mdx) y abre **MODEL INFO** (`I`). Su sección **MODEL CHECKS** enumera problemas como huesos que faltan, una cara que apunta en dirección contraria al esqueleto o expresiones que no hacen nada. Corrígelos en Blender y vuelve a exportar.
+Importa el `.vrm` en la [biblioteca de modelos](/docs/model-library) y abre **MODEL INFO** (`I`). Su sección **MODEL CHECKS** enumera problemas como huesos que faltan, una cara que apunta en dirección contraria al esqueleto o expresiones que no hacen nada. Corrígelos en Blender y vuelve a exportar.
 
-Un agente de IA conectado a VPuppet puede hacer este ciclo contigo: inspeccionar el modelo, volver a importar cada nueva exportación y probar cada forma de perfect sync. Consulta [Conectar un agente de IA](../mcp.mdx#workflow).
+Un agente de IA conectado a VPuppet puede hacer este ciclo contigo: inspeccionar el modelo, volver a importar cada nueva exportación y probar cada forma de perfect sync. Consulta [Conectar un agente de IA](/docs/mcp#workflow).
