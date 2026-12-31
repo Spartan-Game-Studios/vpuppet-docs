@@ -1,5 +1,5 @@
-# Builds the site on every push and pull request; deploys main to GitHub Pages
-# (https://vpuppet.spartangamestudios.com). Settings → Pages → Source: GitHub Actions.
+# Checks that the site builds, on every push and pull request. Coolify publishes main
+# (see Dockerfile, which reads BLOODY and BLOODY_SHA256 from this file).
 name: pages
 
 on:
@@ -37,21 +37,3 @@ jobs:
       - run: bloody check --strict
       - run: bloody build
       - run: node scripts/old-addresses.mjs
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: out
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
