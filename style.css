@@ -101,17 +101,13 @@ dialog { border: var(--vp-rule) !important; }
 .bd-side-foot { flex-direction: column; align-items: stretch; gap: 8px; height: auto; margin: 0; padding: 8px 0 14px; border: 0; }
 .bd-side-foot .bd-languages summary { display: flex; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; height: 32px; padding: 0 8px; border: var(--vp-thin); background: var(--vp-box); color: var(--vp-mute); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .bd-side-foot .bd-languages summary:hover { background: var(--vp-fg); color: var(--vp-bg); }
-.bd-side-foot .bd-languages summary::after { content: 'English'; flex: 1; padding-inline-end: 20px; background: linear-gradient(currentColor, currentColor) right / 0 no-repeat; text-align: start; }
-:lang(ru) .bd-side-foot .bd-languages summary::after { content: 'Русский'; }
-:lang(zh-CN) .bd-side-foot .bd-languages summary::after { content: '简体中文'; }
-:lang(es) .bd-side-foot .bd-languages summary::after { content: 'Español'; }
+.bd-side-foot .bd-languages summary > span { flex: 1; padding-inline-end: 20px; text-align: start; }
 .bd-side-foot .bd-languages::after { content: ''; position: absolute; top: 9px; inset-inline-end: 8px; width: 14px; height: 14px; background: var(--vp-mute); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
 
 /* ---- theme: a sun and a moon. Until one is chosen, the system decides ---- */
 .bd-side-foot .bd-theme { display: flex; justify-content: flex-end; width: 100%; margin: 0; }
 .bd-theme { padding: 3px; border: var(--vp-thin); background: var(--vp-box); }
 .bd-theme label { width: 26px !important; height: 26px !important; background: none !important; border: 0 !important; color: var(--vp-mute) !important; }
-.bd-theme label:has([value='system']) { display: none; }
 .bd-theme .bd-icon { fill: currentColor; }
 .bd-side-foot .bd-theme label:has([value='light']) { position: relative; }
 .bd-side-foot .bd-theme label:has([value='light'])::before { content: ''; position: absolute; inset-block: -3px; inset-inline-start: -4px; border-inline-start: var(--vp-thin); }
@@ -144,7 +140,7 @@ dialog { border: var(--vp-rule) !important; }
   :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-theme label::before { display: none; }
   :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-languages summary { justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: var(--vp-fg); }
   :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-languages summary:hover { background: var(--bd-active); color: var(--vp-fg); }
-  :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-languages summary::after, :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-languages::after { display: none; }
+  :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-languages summary > span, :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-languages::after { display: none; }
   :root:has(.vp-landing, .vp-date, .vp-posts) .bd-side-foot .bd-sheet { inset-block: calc(100% + 6px) auto; inset-inline: auto 0; min-width: 14rem; }
   :root:has(.vp-landing, .vp-date, .vp-posts) .bd-shell > .bd-panel { margin: 0; min-height: calc(100dvh - 56px); }
 }
@@ -194,7 +190,7 @@ body:has(.vp-date) .bd-article { padding-top: 68px; }
 .vp-idx { color: var(--vp-accent); margin-inline-end: 0.6ch; }
 .bd-prose .vp-feature p { margin: 0; padding: 12px; font-size: 0.85rem; line-height: 1.6; }
 
-/* ---- footer: `footer` in bloody.json, with links from scripts/footer-links.mjs ---- */
+/* ---- footer: `footerHtml` in bloody.json ---- */
 .bd-foot { margin: 48px 0 0; padding: 20px 0; border-top: var(--vp-rule); color: var(--vp-fg); font-size: 0.8rem; font-weight: 700; text-align: center; }
 .bd-foot a { color: inherit; text-decoration: underline 2px var(--vp-accent); text-underline-offset: 3px; }
 .bd-foot a:hover { background: var(--vp-fg); color: var(--vp-bg); }

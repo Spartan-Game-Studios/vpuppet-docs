@@ -1,7 +1,8 @@
 // Runs after `bloody build`. English pages used to be at /en/..., and shipped
 // versions of VPuppet (USER GUIDE), search engines and old answers of ASK still
-// link there. GitHub Pages has no redirect rules, so each English page gets a
-// small page at its old address that sends the reader on, #section included.
+// link there. Each English page gets a small page at its old
+// address that sends the reader on. `redirects` in bloody.json does this too, but
+// its pages lose the #section, which VPuppet's links have.
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

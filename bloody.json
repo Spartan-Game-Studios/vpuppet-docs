@@ -27,7 +27,7 @@
           "url": "https://store.steampowered.com/app/5540350/"
         }
       ],
-      "footer": "Built with Love ❤️ and Blood"
+      "footerHtml": "Built with Love ❤️ and <a class=\"vp-blood\" href=\"https://blood-lang.org\" target=\"_blank\" rel=\"noreferrer noopener\">Blood</a> · <a href=\"https://github.com/madster456/bloody\" target=\"_blank\" rel=\"noreferrer noopener\">BloodyDocs</a>"
     },
     {
       "code": "ru",
@@ -113,7 +113,7 @@
         "day": "{day} {month} {year} г.",
         "months": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря"
       },
-      "footer": "Сделано с любовью ❤️ и Blood"
+      "footerHtml": "Сделано с любовью ❤️ и <a class=\"vp-blood\" href=\"https://blood-lang.org\" target=\"_blank\" rel=\"noreferrer noopener\">Blood</a> · <a href=\"https://github.com/madster456/bloody\" target=\"_blank\" rel=\"noreferrer noopener\">BloodyDocs</a>"
     },
     {
       "code": "zh-CN",
@@ -133,7 +133,7 @@
           "url": "https://store.steampowered.com/app/5540350/"
         }
       ],
-      "footer": "用心打造：爱 ❤️ 与 Blood"
+      "footerHtml": "用心打造：爱 ❤️ 与 <a class=\"vp-blood\" href=\"https://blood-lang.org\" target=\"_blank\" rel=\"noreferrer noopener\">Blood</a> · <a href=\"https://github.com/madster456/bloody\" target=\"_blank\" rel=\"noreferrer noopener\">BloodyDocs</a>"
     },
     {
       "code": "es",
@@ -153,14 +153,16 @@
           "url": "https://store.steampowered.com/app/5540350/"
         }
       ],
-      "footer": "Hecho con amor ❤️ y Blood"
+      "footerHtml": "Hecho con amor ❤️ y <a class=\"vp-blood\" href=\"https://blood-lang.org\" target=\"_blank\" rel=\"noreferrer noopener\">Blood</a> · <a href=\"https://github.com/madster456/bloody\" target=\"_blank\" rel=\"noreferrer noopener\">BloodyDocs</a>"
     }
   ],
   "theme": {
     "layout": "window",
     "radius": "square",
     "neutral": "warm",
-    "accent": "#ff3b00"
+    "accent": "#ff3b00",
+    "systemTheme": false,
+    "languageName": true
   },
   "style": "style.css",
   "head": "head.html",

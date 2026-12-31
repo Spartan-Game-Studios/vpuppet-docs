@@ -19,8 +19,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     env:
-      BLOODY: 0.3.2
-      BLOODY_SHA256: e8ee56607049bf48bf3a49a1379af4e756d2dda7494cc89405b24c4eacb3d2a8
+      BLOODY: 0.3.3
+      BLOODY_SHA256: 5fa04597412bc3924fab70b52ccae61a401847c66992b930d58ca3d586bce6ba
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,6 @@ jobs:
       - run: find content -name '*.mdx' -delete # the strict check minds files it does not read
       - run: bloody check --strict
       - run: bloody build
-      - run: node scripts/footer-links.mjs
       - run: node scripts/old-addresses.mjs
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
