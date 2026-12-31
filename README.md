@@ -2,7 +2,7 @@
 
 The user documentation for [VPuppet](https://vpuppet.spartangamestudios.com), a webcam VTuber app for macOS, Windows and Linux. English, Russian, Simplified Chinese and Spanish.
 
-Built with [BloodyDocs](https://bloodydocs.com) 0.3.3 (the program `bloody`; there is nothing to install besides it and Node). Every page is static HTML, published to GitHub Pages on every push to `main`.
+Built with [BloodyDocs](https://bloodydocs.com) 0.3.3 (the program `bloody`; there is nothing to install besides it and Node). Every page is static HTML. The site is served from our own server, where Coolify builds the `Dockerfile` (web server settings in `deploy/nginx.conf`); `/build.json` says which commit is live.
 
 Get `bloody` for your computer from its [releases](https://github.com/madster456/bloody/releases/tag/v0.3.3), then:
 
